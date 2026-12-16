@@ -27,7 +27,7 @@
 </style></head><body>
 <div class="wrap">
   <h2>Finals Plan — 29 Days</h2>
-  <p class="sub"><b style="color:var(--success)">Streak 4 · Days 1–4 done · 0 missed</b><br>Every day: reviews first → penalties (if any) → dynamics block → heat transfer block → tutor logs the day</p>
+  <p class="sub"><b style="color:var(--success)">Streak 5 · Days 1–5 done · 0 missed</b><br>Every day: reviews first → penalties (if any) → dynamics block → heat transfer block → tutor logs the day</p>
   <div class="exams">
     <div class="ex"><b>Dynamics final</b><div>Wed 6 Jan · 10:30 · 104/204/210/112</div></div>
     <div class="ex"><b>Heat Transfer final</b><div>Mon 11 Jan · 15:15 · 104/112</div></div>
@@ -54,8 +54,8 @@ const R=[
 [2,"Sun 12-13","15.1 F(t) graphs · 15.2–15.3 conservation","Ch 1 basics, energy balance","done"],
 [3,"Mon 12-14","15.3 multi-stage (Ch 14 + 15)","Ch 1 wrap-up ✓ · Ch 2 essentials","done"],
 [4,"Tue 12-15","15.4 direct impact, e","Ch 2 faded (carried) · 3.1–3.4 resistances, radial, critical insulation","done"],
-[5,"Wed 12-16","15.4 oblique impact","3.1–3.4 (carried) · 3.5–3.6 generation · fins"],
-[6,"Thu 12-17","15.5–15.7 angular impulse-momentum","5.1–5.3 lumped capacitance, Bi"],
+[5,"Wed 12-16","✓ 15.4 oblique impact","✓ 3.1 thermal resistance (fins dropped: not in final)","done"],
+[6,"Thu 12-17","15.5–15.7 angular impulse-momentum","3.3 cylinder R · 5.1–5.3 lumped capacitance, Bi"],
 [7,"Fri 12-18","Ch 15 mixed + Ch 12–14 review","5.4–5.6 one-term solutions"],
 [8,"Sat 12-19","16.1–16.4 rotation, absolute motion","5.7 semi-infinite + Ch 5 set"],
 [9,"Sun 12-20","16.5 relative velocity","Ch 6 boundary layers, Re, Pr, Nu"],
@@ -82,7 +82,7 @@ const R=[
 [29,"Sun 01-10","—","HT MOCK EXAM","mock"],
 ["—","Mon 01-11","","HEAT TRANSFER FINAL 15:15","exam"]];
 const tb=document.querySelector('#t tbody');
-for(const [d,dt,dy,ht,c] of R){const tr=document.createElement('tr');if(c)tr.className=c;if(d===5)tr.classList.add('today');
+for(const [d,dt,dy,ht,c] of R){const tr=document.createElement('tr');if(c)tr.className=c;if(d===6)tr.classList.add('today');
 tr.innerHTML=`<td class="d">${c==='done'?'✓ ':''}${d}</td><td class="d">${dt}</td><td>${dy}</td><td class="ht">${ht}</td>`;tb.appendChild(tr);}
 document.querySelectorAll('tr.mock td:nth-child(4)').forEach(e=>{if(e.textContent.includes('MOCK'))e.style.cssText='color:var(--warning);font-weight:600'});
 </script>

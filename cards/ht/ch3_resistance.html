@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  h3{font-size:17px;margin:22px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 10px;line-height:1.5}
+  svg{width:100%;max-width:640px;height:auto;display:block;margin:6px auto}
+  svg text{font-family:var(--font-sans);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:15.5px;margin-top:6px;line-height:1.55}
+  math{font-size:23px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+  th{font-size:12px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>Ch 3.1 — Thermal resistance (plane wall)</h2>
+  <p class="sub">Heat flow works like current in a circuit. The temperature difference drives it, and each layer (conduction or convection) resists it. Layers in a row are in series, so their resistances add.</p>
+
+  <div class="box done">
+    <div class="lbl">Formula sheet (Incropera, Ch 3)</div>
+    <table><tr><th>What</th><th>Resistance R (K/W)</th><th>Per m²: R″ (m²·K/W)</th><th>Eq.</th></tr>
+      <tr><td>Conduction, plane wall</td><td><i>L</i> / (<i>k A</i>)</td><td><i>L</i> / <i>k</i></td><td>3.6 (p. 114)</td></tr>
+      <tr><td>Convection</td><td>1 / (<i>h A</i>)</td><td>1 / <i>h</i></td><td>3.9 (p. 115)</td></tr>
+      <tr><td>Radiation</td><td>1 / (<i>h</i><sub>r</sub> <i>A</i>)</td><td>1 / <i>h</i><sub>r</sub></td><td>3.13 (p. 115)</td></tr>
+      <tr><td>Contact (interface)</td><td><i>R</i>″<sub>t,c</sub> / <i>A</i></td><td><i>R</i>″<sub>t,c</sub></td><td>3.20 (p. 117)</td></tr>
+      <tr><td>Cylinder wall (next lesson)</td><td>ln(<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>) / (2π<i>Lk</i>)</td><td>—</td><td>3.33 (p. 137)</td></tr></table>
+    <math display="block" displaystyle="true"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mrow><mo>∞</mo><mo>,</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mo>∞</mo><mo>,</mo><mn>2</mn></mrow></msub></mrow><msub><mi>R</mi><mtext>tot</mtext></msub></mfrac><mspace width="1.5em"/><msub><mi>R</mi><mtext>tot</mtext></msub><mo>=</mo><mo>∑</mo><msub><mi>R</mi><mi>i</mi></msub><mspace width="1.5em"/><mi>U</mi><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><msub><mi>R</mi><mtext>tot</mtext></msub></mfrac></mrow></math>
+    <div class="q">Eq. 3.11, 3.12 (p. 115) and 3.19 (p. 116). <b>One layer:</b> q = ΔT<sub>layer</sub> / R<sub>layer</sub>. The same q goes through every layer (steady, no generation).</div>
+  </div>
+
+  <h3>Worked example — insulated house wall</h3>
+  <p class="sub">Brick (L = 0.10 m, k = 0.72 W/m·K) plus insulation (L = 0.05 m, k = 0.04 W/m·K). Inside air 20 °C, h = 10 W/m²K. Outside air −5 °C, h = 25 W/m²K. Find q″ and each surface temperature.</p>
+  <svg viewBox="0 0 640 110"><g stroke="var(--foreground)" stroke-width="1.6" fill="none">
+    <line x1="40" y1="55" x2="80" y2="55"/><path d="M80 55l8-12 16 24 16-24 16 24 8-12"/>
+    <line x1="144" y1="55" x2="200" y2="55"/><path d="M200 55l8-12 16 24 16-24 16 24 8-12"/>
+    <line x1="264" y1="55" x2="320" y2="55"/><path d="M320 55l8-12 16 24 16-24 16 24 8-12"/>
+    <line x1="384" y1="55" x2="440" y2="55"/><path d="M440 55l8-12 16 24 16-24 16 24 8-12"/>
+    <line x1="504" y1="55" x2="560" y2="55"/></g>
+    <g fill="var(--chart-2)"><circle cx="40" cy="55" r="4"/><circle cx="172" cy="55" r="4"/><circle cx="292" cy="55" r="4"/><circle cx="412" cy="55" r="4"/><circle cx="560" cy="55" r="4"/></g>
+    <g fill="var(--foreground)" text-anchor="middle">
+      <text x="40" y="30">20 °C</text><text x="172" y="30">T<tspan baseline-shift="sub" font-size="75%">1</tspan></text><text x="292" y="30">T<tspan baseline-shift="sub" font-size="75%">2</tspan></text><text x="412" y="30">T<tspan baseline-shift="sub" font-size="75%">3</tspan></text><text x="560" y="30">−5 °C</text></g>
+    <g fill="var(--muted-foreground)" text-anchor="middle">
+      <text x="112" y="95">1/h<tspan baseline-shift="sub" font-size="75%">i</tspan></text><text x="232" y="95">L/k brick</text><text x="352" y="95">L/k insul.</text><text x="472" y="95">1/h<tspan baseline-shift="sub" font-size="75%">o</tspan></text></g>
+  </svg>
+  <div class="box done">
+    <div class="lbl">Why this method?</div>
+    <div class="q">You know only the two air temperatures, not the surface temperatures. So you cannot use Fourier's law on one layer. The circuit links the two known temperatures through all four resistances in one step.</div>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 1 — each R″ (per m²)</div>
+    <math display="block" displaystyle="true"><mrow><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>=</mo><mn>0.100</mn><mspace width="1.2em"/><mfrac><mn>0.10</mn><mn>0.72</mn></mfrac><mo>=</mo><mn>0.139</mn><mspace width="1.2em"/><mfrac><mn>0.05</mn><mn>0.04</mn></mfrac><mo>=</mo><mn>1.250</mn><mspace width="1.2em"/><mfrac><mn>1</mn><mn>25</mn></mfrac><mo>=</mo><mn>0.040</mn></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 2 — add them, then q″</div>
+    <math display="block" displaystyle="true"><mrow><msubsup><mi>R</mi><mtext>tot</mtext><mo>″</mo></msubsup><mo>=</mo><mn>1.529</mn><mtext>&#xA0;m²K/W</mtext><mspace width="1.5em"/><msup><mi>q</mi><mo>″</mo></msup><mo>=</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>1.529</mn></mfrac><mo>=</mo><mn>16.35</mn><mtext>&#xA0;W/m²</mtext></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 3 — walk down the circuit: T drops by q″·R″ at each step</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn><mo>−</mo><mn>16.35</mn><mo>(</mo><mn>0.100</mn><mo>)</mo><mo>=</mo><mn>18.36</mn><mtext>&#xA0;°C</mtext></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mn>16.09</mn><mtext>&#xA0;°C</mtext><mspace width="1.5em"/><msub><mi>T</mi><mn>3</mn></msub><mo>=</mo><mo>−</mo><mn>4.35</mn><mtext>&#xA0;°C</mtext></mrow></math>
+    <div class="q">Size check: each T lies between 20 and −5 ✓. The insulation has the largest R, so it takes the largest drop (20.4 of the 25 °C) ✓.<br><b>Trap:</b> do not add the h values or the k values. Add the <b>resistances</b>.</div>
+  </div>
+
+  <h3>Faded example — freezer wall</h3>
+  <p class="sub">From outside to inside: room air 25 °C (h = 10 W/m²K) → steel skin (L = 2 mm, k = 50 W/m·K) → insulation (L = 0.06 m, k = 0.03 W/m·K) → freezer air −20 °C (h = 5 W/m²K).</p>
+  <div class="box done">
+    <div class="lbl">Done for you</div>
+    <div class="q">Circuit: 1/h<sub>o</sub> → L/k steel → L/k insulation → 1/h<sub>i</sub>, all in series. First resistance: 1/10 = 0.100 m²K/W.</div>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Find the other three R″ values, R″<sub>tot</sub>, q″, and the outer steel surface temperature T<sub>s,o</sub>. Then answer: if the room dew point is 22 °C, does water condense on the outside of the freezer?</div>
+    <math display="block" displaystyle="true"><mrow><msubsup><mi>R</mi><mtext>tot</mtext><mo>″</mo></msubsup><mo>=</mo><mo>?</mo><mspace width="1.5em"/><msup><mi>q</mi><mo>″</mo></msup><mo>=</mo><mo>?</mo><mspace width="1.5em"/><msub><mi>T</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi></mrow></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>
