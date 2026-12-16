@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  h3{font-size:17px;margin:22px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 12px;line-height:1.5}
+  .row{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .panel{flex:1;border:1px solid var(--border);border-radius:var(--radius);padding:8px;text-align:center}
+  .panel .t{font-size:13px;color:var(--muted-foreground);margin-bottom:4px}
+  .op{font-size:26px;font-weight:700;color:var(--muted-foreground)}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:13px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:16px;margin-top:6px;line-height:1.55}
+  math{font-size:27px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  .zero{color:var(--success);font-weight:700}
+</style></head><body>
+<div class="wrap">
+  <h2>Concept 2 — Conservation of linear momentum (15.2–15.3)</h2>
+  <p class="sub">New method. First a worked example, then you finish a faded one.</p>
+
+  <h3>Worked example — bullet into a block</h3>
+  <p class="sub">A 10 g bullet at 400 m/s hits a 2 kg block at rest on a smooth floor and stays in it. Find their common speed.</p>
+  <div class="row">
+    <div class="panel"><div class="t">State 1</div>
+      <svg viewBox="0 0 200 70"><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/></marker></defs>
+        <rect x="10" y="30" width="14" height="8" rx="3" fill="var(--foreground)"/><line x1="28" y1="34" x2="70" y2="34" stroke="var(--chart-1)" stroke-width="2.5" marker-end="url(#a)"/>
+        <text x="20" y="22" fill="var(--chart-1)">400 m/s</text>
+        <rect x="110" y="16" width="60" height="40" rx="4" fill="var(--secondary)" stroke="var(--foreground)"/><text x="140" y="41" text-anchor="middle" fill="var(--foreground)">2 kg</text>
+        <line x1="0" y1="57" x2="200" y2="57" stroke="var(--foreground)"/></svg></div>
+    <div class="op">+</div>
+    <div class="panel"><div class="t">External impulse (x)</div><div style="font-size:26px" class="zero">0</div></div>
+    <div class="op">=</div>
+    <div class="panel"><div class="t">State 2</div>
+      <svg viewBox="0 0 200 70"><defs><marker id="b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/></marker></defs>
+        <rect x="40" y="16" width="60" height="40" rx="4" fill="var(--secondary)" stroke="var(--foreground)"/><rect x="40" y="32" width="10" height="8" rx="3" fill="var(--foreground)"/>
+        <line x1="106" y1="36" x2="160" y2="36" stroke="var(--chart-2)" stroke-width="2.5" marker-end="url(#b)"/><text x="130" y="26" fill="var(--chart-2)">v = ?</text>
+        <line x1="0" y1="57" x2="200" y2="57" stroke="var(--foreground)"/></svg></div>
+  </div>
+  <div class="box done">
+    <div class="lbl">Why this equation?</div>
+    <div class="q">Take bullet + block as <b>one system</b>. The large contact force between them is <b>internal</b>: equal and opposite, so its impulses cancel. On x, no external force acts (smooth floor). So total momentum on x does not change. You never need the contact force or the impact time.</div>
+    <math display="block" displaystyle="true"><mrow><mo>&#x2211;</mo><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mo>&#x2211;</mo><mi>m</mi><msub><mi>v</mi><mn>2</mn></msub></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Solve</div>
+    <math display="block" displaystyle="true"><mrow><mo>(</mo><mn>0.01</mn><mo>)</mo><mo>(</mo><mn>400</mn><mo>)</mo><mo>+</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mo>(</mo><mn>2.01</mn><mo>)</mo><mi>v</mi><mspace width="1em"/><mo>&#x21D2;</mo><mspace width="1em"/><mi>v</mi><mo>=</mo><mn>1.99</mn><mtext>&#xA0;m/s</mtext></mrow></math>
+    <div class="q">Size check: a heavy block hit by a tiny bullet moves slowly, so 1.99 m/s makes sense. Note that energy is <b>not</b> conserved: 796 J goes to heat and deformation. Momentum is conserved; kinetic energy is not.</div>
+  </div>
+
+  <h3>Faded example — person jumps onto a cart</h3>
+  <p class="sub">A 60 kg person runs at 4 m/s and jumps onto a 40 kg cart at rest on a smooth floor. They move together.</p>
+  <div class="box done">
+    <div class="lbl">Done for you</div>
+    <div class="q">System = person + cart. On x, no external force acts, so the x-momentum of the system is conserved.</div>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn — 2 questions</div>
+    <div class="q">1. Write the equation and find the common speed v₂.<br>2. Now take the <b>person alone</b> as the system. What is the impulse that the cart gives to the person (value, unit, sign)?</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mo>?</mo><mspace width="1.5em"/><msub><mi>I</mi><mtext>person</mtext></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

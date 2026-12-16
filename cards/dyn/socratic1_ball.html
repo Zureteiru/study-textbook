@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px}
+  .panels{display:flex;align-items:stretch;gap:8px}
+  .op{align-self:center;font-size:26px;font-weight:700}
+  .panel{flex:1;border:1px dashed var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center}
+  .ptitle{font-weight:600;font-size:15px;margin-bottom:4px}
+  .unk{display:inline-block;border:1.5px dashed var(--destructive);border-radius:6px;color:var(--destructive);font-family:var(--font-mono);font-weight:700;padding:2px 12px;font-size:14px}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600;color:var(--destructive);display:flex;justify-content:space-between}
+  .hint{font-family:var(--font-mono);font-weight:400;font-size:13px;color:var(--muted-foreground)}
+  math{font-size:27px;margin-top:6px;color:var(--destructive)}
+</style></head><body>
+<div class="wrap">
+  <h2>Question — Ball Rebounds from a Wall</h2>
+  <p class="sub">2 kg ball · hits the wall at 10 m/s · bounces straight back at 10 m/s · Choose +x right (toward the wall)</p>
+
+  <div class="panels">
+    <div class="panel">
+      <div class="ptitle">Before impact</div>
+      <svg viewBox="0 0 200 90">
+        <defs>
+          <marker id="b1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/></marker>
+          <pattern id="h1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8L8,0" stroke="var(--muted-foreground)"/></pattern>
+        </defs>
+        <rect x="176" y="10" width="14" height="72" fill="url(#h1)"/>
+        <line x1="176" y1="10" x2="176" y2="82" stroke="var(--foreground)" stroke-width="2.5"/>
+        <text x="95" y="22" text-anchor="middle" fill="var(--chart-1)">v₁ = 10 m/s</text>
+        <circle cx="50" cy="55" r="23" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="50" y="60" text-anchor="middle" fill="var(--foreground)" style="font-size:12px">2 kg</text>
+        <line x1="78" y1="55" x2="150" y2="55" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#b1)"/>
+      </svg>
+      <span class="unk">m·v₁ = ?</span>
+    </div>
+    <div class="op">+</div>
+    <div class="panel">
+      <div class="ptitle">Impulse from wall</div>
+      <svg viewBox="0 0 200 90">
+        <defs><pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8L8,0" stroke="var(--muted-foreground)"/></pattern></defs>
+        <rect x="176" y="10" width="14" height="72" fill="url(#h2)"/>
+        <line x1="176" y1="10" x2="176" y2="82" stroke="var(--foreground)" stroke-width="2.5"/>
+        <circle cx="150" cy="46" r="23" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="150" y="51" text-anchor="middle" fill="var(--foreground)" style="font-size:12px">2 kg</text>
+        <text x="70" y="51" text-anchor="middle" fill="var(--destructive)" style="font-size:22px;font-weight:700">?</text>
+      </svg>
+      <span class="unk">F·Δt = ?</span>
+    </div>
+    <div class="op">=</div>
+    <div class="panel">
+      <div class="ptitle">After impact</div>
+      <svg viewBox="0 0 200 90">
+        <defs>
+          <marker id="b3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/></marker>
+          <pattern id="h3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8L8,0" stroke="var(--muted-foreground)"/></pattern>
+        </defs>
+        <rect x="176" y="10" width="14" height="72" fill="url(#h3)"/>
+        <line x1="176" y1="10" x2="176" y2="82" stroke="var(--foreground)" stroke-width="2.5"/>
+        <text x="95" y="22" text-anchor="middle" fill="var(--chart-1)">v₂ = 10 m/s</text>
+        <circle cx="148" cy="55" r="23" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="148" y="60" text-anchor="middle" fill="var(--foreground)" style="font-size:12px">2 kg</text>
+        <line x1="120" y1="55" x2="40" y2="55" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#b3)"/>
+      </svg>
+      <span class="unk">m·v₂ = ?</span>
+    </div>
+  </div>
+  <div style="text-align:right;font-family:var(--font-mono);font-size:13px;color:var(--muted-foreground);margin-top:6px">+x →</div>
+
+  <div class="box you">
+    <div class="lbl"><span>Q1 — Momentum before and after</span><span class="hint">signs and units</span></div>
+    <math><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mo>?</mo><mspace width="40px"/><mi>m</mi><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mo>?</mo></math>
+  </div>
+
+  <div class="box you">
+    <div class="lbl"><span>Q2 — Impulse the wall gives the ball</span><span class="hint">sign and size</span></div>
+    <math><mi>F</mi><mo>·</mo><mi>Δ</mi><mi>t</mi><mo>=</mo><mo>?</mo></math>
+  </div>
+</div>
+<script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 12px;line-height:1.5}
+  .fig{border:1px dashed var(--border);border-radius:var(--radius);padding:12px;max-width:480px;margin:0 auto}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:16px;margin-top:6px;line-height:1.55}
+  math{font-size:27px;margin-top:6px}
+  .you math{color:var(--destructive)}
+</style></head><body>
+<div class="wrap">
+  <h2>Refresher — relative velocity (Hibbeler 12.10)</h2>
+  <p class="sub">"Velocity of P relative to C" = what a person who rides on C sees. To get P's velocity relative to the ground, add C's own velocity.</p>
+  <div class="box done">
+    <div class="lbl">The one equation (vectors)</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi mathvariant="bold">v</mi><mi>p</mi></msub><mo>=</mo><msub><mi mathvariant="bold">v</mi><mi>c</mi></msub><mo>+</mo><msub><mi mathvariant="bold">v</mi><mrow><mi>p</mi><mo>/</mo><mi>c</mi></mrow></msub></mrow></math>
+    <div class="q">Daily example: you walk forward at 1 m/s inside a train that moves at 20 m/s. A person on the platform sees you move at 21 m/s.</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 440 230">
+      <defs>
+        <marker id="a1" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto"><path d="M0,0L11,5.5L0,11z" fill="var(--chart-2)"/></marker>
+        <marker id="a2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto"><path d="M0,0L11,5.5L0,11z" fill="var(--chart-4)"/></marker>
+        <marker id="a3" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto"><path d="M0,0L11,5.5L0,11z" fill="var(--destructive)"/></marker>
+      </defs>
+      <line x1="20" y1="200" x2="420" y2="200" stroke="var(--border)"/>
+      <line x1="200" y1="200" x2="92" y2="200" stroke="var(--chart-2)" stroke-width="3" marker-end="url(#a1)"/>
+      <text x="70" y="222" fill="var(--chart-2)">v_c (cart, recoil)</text>
+      <line x1="90" y1="200" x2="374" y2="36" stroke="var(--chart-4)" stroke-width="3" marker-end="url(#a2)"/>
+      <text x="96" y="105" fill="var(--chart-4)">v_p/c = 400 m/s</text>
+      <path d="M150,200 A60,60 0 0,0 142,170" fill="none" stroke="var(--chart-4)"/>
+      <text x="155" y="190" fill="var(--chart-4)">30°</text>
+      <line x1="200" y1="200" x2="374" y2="36" stroke="var(--destructive)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a3)"/>
+      <text x="300" y="150" fill="var(--destructive)">v_p = ?</text>
+      <text x="300" y="222" fill="var(--muted-foreground)" style="font-size:12px">(not to scale)</text>
+    </svg>
+  </div>
+  <div class="box done">
+    <div class="lbl">Why it matters here</div>
+    <div class="q">400 m/s is the speed that someone sitting on the cannon sees. The cannon itself rolls backward at the same moment, so the projectile's real (ground) velocity is <b>not</b> 400 m/s. Momentum conservation needs <b>ground</b> velocities.</div>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Take +x to the right. Call the cannon's (unknown) velocity v_c, along x only, because it is on rails. Write the two components of the projectile's ground velocity:</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>p</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>?</mo><mspace width="2em"/><msub><mi>v</mi><mrow><mi>p</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

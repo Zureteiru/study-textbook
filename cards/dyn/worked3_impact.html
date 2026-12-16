@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  h3{font-size:17px;margin:22px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 10px;line-height:1.5}
+  .row{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .panel{flex:1;border:1px solid var(--border);border-radius:var(--radius);padding:8px;text-align:center}
+  .panel .t{font-size:13px;color:var(--muted-foreground);margin-bottom:4px}
+  .op{font-size:24px;font-weight:700;color:var(--muted-foreground)}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:13px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:15.5px;margin-top:6px;line-height:1.55}
+  math{font-size:25px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+  th{font-size:12px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>Concept 5 — Direct central impact (15.4)</h2>
+  <p class="sub">New method. Two bodies hit head-on along one line. You have 2 unknowns (both velocities after), so you need 2 equations.</p>
+
+  <h3>Worked example</h3>
+  <p class="sub">Smooth ball A (2 kg) moves right at 5 m/s. Ball B (3 kg) moves left at 2 m/s. They collide head-on. e = 0.6. Find both velocities after impact. Take + to the right.</p>
+  <div class="row">
+    <div class="panel"><div class="t">Before</div>
+      <svg viewBox="0 0 220 70"><defs><marker id="m1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/></marker></defs>
+        <circle cx="50" cy="40" r="18" fill="var(--secondary)" stroke="var(--foreground)"/><text x="50" y="45" text-anchor="middle" fill="var(--foreground)">A</text>
+        <circle cx="160" cy="40" r="22" fill="var(--secondary)" stroke="var(--foreground)"/><text x="160" y="45" text-anchor="middle" fill="var(--foreground)">B</text>
+        <line x1="72" y1="40" x2="110" y2="40" stroke="var(--chart-1)" stroke-width="2.5" marker-end="url(#m1)"/><text x="75" y="18" fill="var(--chart-1)">5</text>
+        <line x1="136" y1="40" x2="116" y2="40" stroke="var(--chart-1)" stroke-width="2.5" marker-end="url(#m1)"/><text x="185" y="18" fill="var(--chart-1)">2 ←</text></svg></div>
+    <div class="op">→</div>
+    <div class="panel"><div class="t">After</div>
+      <svg viewBox="0 0 220 70"><defs><marker id="m2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/></marker></defs>
+        <circle cx="60" cy="40" r="18" fill="var(--secondary)" stroke="var(--foreground)"/><text x="60" y="45" text-anchor="middle" fill="var(--foreground)">A</text>
+        <circle cx="140" cy="40" r="22" fill="var(--secondary)" stroke="var(--foreground)"/><text x="140" y="45" text-anchor="middle" fill="var(--foreground)">B</text>
+        <text x="20" y="18" fill="var(--chart-2)">v_A2 ?</text><text x="150" y="18" fill="var(--chart-2)">v_B2 ?</text></svg></div>
+  </div>
+  <div class="box done">
+    <div class="lbl">Why these two equations?</div>
+    <div class="q"><b>1. Momentum is conserved</b> for A + B: the contact forces are internal, and the impact is too short for other forces to matter (15.3).<br><b>2. Coefficient of restitution e</b> (Eq. 15–11): it is the ratio of the speed of separation to the speed of approach. It tells how "bouncy" the hit is.</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>m</mi><mi>A</mi></msub><msub><mi>v</mi><mrow><mi>A</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>m</mi><mi>B</mi></msub><msub><mi>v</mi><mrow><mi>B</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>m</mi><mi>A</mi></msub><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>m</mi><mi>B</mi></msub><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mspace width="1.5em"/><mi>e</mi><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>&#x2212;</mo><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mi>A</mi><mn>1</mn></mrow></msub><mo>&#x2212;</mo><msub><mi>v</mi><mrow><mi>B</mi><mn>1</mn></mrow></msub></mrow></mfrac></mrow></math>
+    <table><tr><th>e</th><th>Meaning</th></tr>
+      <tr><td>1</td><td>perfectly elastic: no kinetic energy lost</td></tr>
+      <tr><td>0 &lt; e &lt; 1</td><td>real impact: some kinetic energy lost</td></tr>
+      <tr><td>0</td><td>plastic: the bodies stick and move together</td></tr></table>
+  </div>
+  <div class="box done">
+    <div class="lbl">Solve (signs: left = negative)</div>
+    <math display="block" displaystyle="true"><mrow><mn>2</mn><mo>(</mo><mn>5</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>(</mo><mo>&#x2212;</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>+</mo><mn>3</mn><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>&#x2212;</mo><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>0.6</mn><mo>(</mo><mn>5</mn><mo>&#x2212;</mo><mo>(</mo><mo>&#x2212;</mo><mn>2</mn><mo>)</mo><mo>)</mo><mo>=</mo><mn>4.2</mn></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mn>1.72</mn><mtext>&#xA0;m/s (left)</mtext><mspace width="1.5em"/><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>2.48</mn><mtext>&#xA0;m/s (right)</mtext></mrow></math>
+    <div class="q">Sanity check: B now moves faster to the right than A, so they separate. ✓ Kinetic energy lost: 18.8 J (e &lt; 1). ✓<br><b>Trap:</b> in the e formula, v_B1 = −2 goes in <b>with its sign</b>: 5 − (−2) = 7, not 5 − 2.</div>
+  </div>
+
+  <h3>Faded example</h3>
+  <p class="sub">Ball A (4 kg) moves right at 3 m/s and hits ball B (1 kg), which is at rest. e = 0.5. + to the right.</p>
+  <div class="box done">
+    <div class="lbl">Done for you — momentum</div>
+    <math display="block" displaystyle="true"><mrow><mn>4</mn><mo>(</mo><mn>3</mn><mo>)</mo><mo>+</mo><mn>1</mn><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>4</mn><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>+</mo><mn>1</mn><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub></mrow></math>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Write the e equation with numbers. Solve both equations. Give both velocities with direction.</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>=</mo><mo>?</mo><mspace width="2em"/><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

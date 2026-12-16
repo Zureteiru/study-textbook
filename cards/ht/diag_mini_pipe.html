@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px;line-height:1.5}
+  .fig{border:1px dashed var(--border);border-radius:var(--radius);padding:12px;max-width:460px;margin:0 auto}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:13px}
+  .givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-family:var(--font-mono);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600;color:var(--destructive)}
+  .q{font-size:16px;margin-top:6px;line-height:1.55}
+  math{font-size:27px;margin-top:6px;color:var(--destructive)}
+</style></head><body>
+<div class="wrap">
+  <h2>HT Diagnostic — Mini-problem: heat loss from a pipe</h2>
+  <p class="sub">An uninsulated pipe runs through a large room. Its outer surface is at 150 °C. The room air is still, and the air and the room walls are both at 20 °C.</p>
+  <div class="fig">
+    <svg viewBox="0 0 420 200">
+      <rect x="6" y="6" width="408" height="188" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="5" stroke-dasharray="2 6"/>
+      <text x="250" y="34" fill="var(--muted-foreground)">walls, T_sur = 20 °C</text>
+      <text x="270" y="140" fill="var(--muted-foreground)">air, T∞ = 20 °C</text>
+      <circle cx="140" cy="100" r="58" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="140" y="96" text-anchor="middle" fill="var(--foreground)">Ts = 150 °C</text>
+      <text x="140" y="114" text-anchor="middle" fill="var(--foreground)">ε = 0.9</text>
+      <line x1="82" y1="172" x2="198" y2="172" stroke="var(--foreground)"/>
+      <line x1="82" y1="166" x2="82" y2="178" stroke="var(--foreground)"/><line x1="198" y1="166" x2="198" y2="178" stroke="var(--foreground)"/>
+      <text x="210" y="176" fill="var(--foreground)">D = 50 mm</text>
+    </svg>
+  </div>
+  <div class="givens"><span class="g">D = 50 mm</span><span class="g">Ts = 150 °C</span><span class="g">ε = 0.9</span><span class="g">h = 10 W/m²·K</span><span class="g">T∞ = T_sur = 20 °C</span></div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Find the heat loss from the pipe <b>per metre of length</b>. Show each part you add up.</div>
+    <math display="block" displaystyle="true"><mrow><msup><mi>q</mi><mo>&#x2032;</mo></msup><mo>=</mo><mo>?</mo><mtext>&#xA0;W/m</mtext></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

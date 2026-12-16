@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 10px;line-height:1.5}
+  .box{background:var(--secondary);border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .lbl{font-size:14px;font-weight:600}
+  .q{font-size:15px;margin-top:4px;line-height:1.5;color:var(--muted-foreground)}
+  math{font-size:27px;margin-top:6px}
+  .warn{border:1.5px solid var(--warning);background:transparent}
+  .warn .lbl{color:var(--warning)}
+</style></head><body>
+<div class="wrap">
+  <h2>Formula sheet — Incropera Ch 1 (open book)</h2>
+  <p class="sub">The three rate equations, Eqs. 1.1–1.7.</p>
+  <div class="box">
+    <div class="lbl">Conduction — Fourier's law (Eq. 1.1)</div>
+    <math display="block" displaystyle="true"><mrow><msubsup><mi>q</mi><mi>x</mi><mo>&#x2033;</mo></msubsup><mo>=</mo><mo>&#x2212;</mo><mi>k</mi><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width="1.5em"/><mtext>plane wall:&#xA0;</mtext><msubsup><mi>q</mi><mi>x</mi><mo>&#x2033;</mo></msubsup><mo>=</mo><mi>k</mi><mfrac><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>&#x2212;</mo><msub><mi>T</mi><mn>2</mn></msub></mrow><mi>L</mi></mfrac></mrow></math>
+  </div>
+  <div class="box">
+    <div class="lbl">Convection — Newton's law of cooling (Eq. 1.3)</div>
+    <math display="block" displaystyle="true"><mrow><msup><mi>q</mi><mo>&#x2033;</mo></msup><mo>=</mo><mi>h</mi><mo>(</mo><msub><mi>T</mi><mi>s</mi></msub><mo>&#x2212;</mo><msub><mi>T</mi><mi>&#x221E;</mi></msub><mo>)</mo></mrow></math>
+  </div>
+  <div class="box">
+    <div class="lbl">Radiation — net exchange, small surface in large surroundings (Eq. 1.7)</div>
+    <math display="block" displaystyle="true"><mrow><msubsup><mi>q</mi><mtext>rad</mtext><mo>&#x2033;</mo></msubsup><mo>=</mo><mi>&#x3B5;</mi><mi>&#x3C3;</mi><mo>(</mo><msubsup><mi>T</mi><mi>s</mi><mn>4</mn></msubsup><mo>&#x2212;</mo><msubsup><mi>T</mi><mtext>sur</mtext><mn>4</mn></msubsup><mo>)</mo><mspace width="1.5em"/><mi>&#x3C3;</mi><mo>=</mo><mn>5.67</mn><mo>&#xD7;</mo><msup><mn>10</mn><mrow><mo>&#x2212;</mo><mn>8</mn></mrow></msup><mtext>&#xA0;W/m²·K⁴</mtext></mrow></math>
+  </div>
+  <div class="box">
+    <div class="lbl">From flux to rate</div>
+    <math display="block" displaystyle="true"><mrow><mi>q</mi><mo>=</mo><msup><mi>q</mi><mo>&#x2033;</mo></msup><mo>&#xB7;</mo><mi>A</mi><mspace width="1.5em"/><msup><mi>q</mi><mo>&#x2032;</mo></msup><mo>=</mo><mfrac><mi>q</mi><mi>L</mi></mfrac><mtext>&#xA0;(per unit length)</mtext></mrow></math>
+    <div class="q">q″ = W/m² (flux) · q = W (rate) · q′ = W/m (rate per length).</div>
+  </div>
+  <div class="box">
+    <div class="lbl">Energy balance (Eq. 1.12) — steady state: E_st = 0</div>
+    <math display="block" displaystyle="true"><mrow><msub><mover><mi>E</mi><mo>&#x2D9;</mo></mover><mtext>in</mtext></msub><mo>&#x2212;</mo><msub><mover><mi>E</mi><mo>&#x2D9;</mo></mover><mtext>out</mtext></msub><mo>+</mo><msub><mover><mi>E</mi><mo>&#x2D9;</mo></mover><mi>g</mi></msub><mo>=</mo><msub><mover><mi>E</mi><mo>&#x2D9;</mo></mover><mtext>st</mtext></msub></mrow></math>
+    <div class="q">E_g = energy generated inside (for example, electric heating). E_st = rate of stored energy, which is 0 at steady state.</div>
+  </div>
+  <div class="box warn">
+    <div class="lbl">Watch out</div>
+    <div class="q">Radiation needs <b>absolute</b> temperature (K) because of T⁴. In conduction and convection only a difference appears, so °C and K give the same answer there.</div>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

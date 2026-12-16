@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 12px;line-height:1.5}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .panel{flex:1;min-width:250px;border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+  .pt{font-size:15px;font-weight:700;margin-bottom:4px}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:12px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:16px;margin-top:6px;line-height:1.55}
+  math{font-size:25px;margin-top:6px}
+  .you math{color:var(--destructive)}
+</style></head><body>
+<div class="wrap">
+  <h2>Which area goes in q = q″·A?</h2>
+  <p class="sub">Rule: A is the surface that the heat arrows <b>pass through</b>. The arrows are perpendicular to A.</p>
+  <div class="row">
+    <div class="panel"><div class="pt">Case 1 — heat leaves sideways (pipe → room)</div>
+      <svg viewBox="0 0 300 210">
+        <defs><marker id="h" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0L9,4.5L0,9z" fill="var(--chart-1)"/></marker></defs>
+        <ellipse cx="40" cy="60" rx="14" ry="30" fill="var(--secondary)" stroke="var(--foreground)"/>
+        <line x1="40" y1="30" x2="190" y2="30" stroke="var(--foreground)"/><line x1="40" y1="90" x2="190" y2="90" stroke="var(--foreground)"/>
+        <path d="M190,30 A14,30 0 0,1 190,90" fill="none" stroke="var(--foreground)"/>
+        <g stroke="var(--chart-1)" stroke-width="2" marker-end="url(#h)">
+          <line x1="70" y1="28" x2="70" y2="6"/><line x1="115" y1="28" x2="115" y2="6"/><line x1="160" y1="28" x2="160" y2="6"/>
+          <line x1="70" y1="92" x2="70" y2="114"/><line x1="115" y1="92" x2="115" y2="114"/><line x1="160" y1="92" x2="160" y2="114"/>
+        </g>
+        <text x="212" y="64" fill="var(--muted-foreground)">length L</text>
+        <text x="10" y="140" fill="var(--foreground)">cut and unroll the side:</text>
+        <rect x="40" y="150" width="150" height="45" fill="var(--secondary)" stroke="var(--chart-1)" stroke-width="2"/>
+        <text x="115" y="177" text-anchor="middle" fill="var(--foreground)">A = πD · L</text>
+        <text x="200" y="177" fill="var(--muted-foreground)">↕ πD</text>
+        <text x="95" y="208" fill="var(--muted-foreground)">← L →</text>
+      </svg></div>
+    <div class="panel"><div class="pt">Case 2 — heat flows along the rod (conduction)</div>
+      <svg viewBox="0 0 300 210">
+        <defs><marker id="k" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0L9,4.5L0,9z" fill="var(--chart-2)"/></marker></defs>
+        <rect x="10" y="40" width="40" height="60" fill="var(--destructive)" opacity=".35"/><text x="12" y="32" fill="var(--muted-foreground)">hot</text>
+        <ellipse cx="120" cy="70" rx="14" ry="30" fill="var(--secondary)" stroke="var(--chart-2)" stroke-width="2"/>
+        <line x1="50" y1="40" x2="240" y2="40" stroke="var(--foreground)"/><line x1="50" y1="100" x2="240" y2="100" stroke="var(--foreground)"/>
+        <g stroke="var(--chart-2)" stroke-width="2" marker-end="url(#k)">
+          <line x1="60" y1="55" x2="200" y2="55"/><line x1="60" y1="70" x2="200" y2="70"/><line x1="60" y1="85" x2="200" y2="85"/>
+        </g>
+        <text x="20" y="140" fill="var(--foreground)">every slice the heat crosses</text>
+        <text x="20" y="158" fill="var(--foreground)">is a circle:</text>
+        <text x="120" y="190" text-anchor="middle" fill="var(--foreground)">A_c = πD²/4</text>
+      </svg></div>
+  </div>
+  <div class="box done">
+    <div class="lbl">Why your 5.02 W was wrong</div>
+    <div class="q">The pipe loses heat to the room through its <b>side</b> (Case 1). πD²/4 is the area of the circular end face (Case 2). In the problem, no heat leaves through that face. Also, a per-metre answer (q′) has the unit <b>W/m</b>. A plain W means that you computed a total for some area.</div>
+    <math display="block" displaystyle="true"><mrow><msup><mi>q</mi><mo>&#x2032;</mo></msup><mo>=</mo><mfrac><mi>q</mi><mi>L</mi></mfrac><mo>=</mo><mfrac><mrow><msup><mi>q</mi><mo>&#x2033;</mo></msup><mo>&#xB7;</mo><mi>&#x3C0;</mi><mi>D</mi><mi>L</mi></mrow><mi>L</mi></mfrac><mo>=</mo><msup><mi>q</mi><mo>&#x2033;</mo></msup><mo>&#xB7;</mo><mi>&#x3C0;</mi><mi>D</mi></mrow></math>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn — 2 questions</div>
+    <div class="q">1. Finish the mini-problem: q′ = ? W/m (you already have q″ = 2559.21 W/m²).<br>2. A copper rod (D = 10 mm) sticks out of a hot wall into air. Heat enters the rod at the wall and also leaves its side into the air. Which area for each: (a) heat <b>entering the rod at the wall</b>, (b) heat <b>leaving into the air</b> over 0.1 m of length?</div>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  h3{font-size:17px;margin:22px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 10px;line-height:1.5}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:15.5px;margin-top:6px;line-height:1.55}
+  math{font-size:25px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  td,th{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
+  td math{font-size:19px;margin:0}
+  .fig{border:1px dashed var(--border);border-radius:var(--radius);padding:10px;max-width:440px;margin:10px auto 0}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:13px}
+</style></head><body>
+<div class="wrap">
+  <h2>Ch 2 essentials — the heat equation and boundary conditions</h2>
+  <p class="sub">Ch 2 gives the tool that Ch 3 and Ch 5 use: write the heat equation, simplify it, integrate it, and fix the constants with boundary conditions (BCs).</p>
+
+  <div class="box done">
+    <div class="lbl">Heat equation, Cartesian (Eq. 2.21)</div>
+    <math display="block" displaystyle="true"><mrow><mfrac><mo>&#x2202;</mo><mrow><mo>&#x2202;</mo><mi>x</mi></mrow></mfrac><mrow><mo>(</mo><mi>k</mi><mfrac><mrow><mo>&#x2202;</mo><mi>T</mi></mrow><mrow><mo>&#x2202;</mo><mi>x</mi></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mo>&#x2026;</mo><mo>+</mo><mover><mi>q</mi><mo>&#x2D9;</mo></mover><mo>=</mo><mi>&#x3C1;</mi><msub><mi>c</mi><mi>p</mi></msub><mfrac><mrow><mo>&#x2202;</mo><mi>T</mi></mrow><mrow><mo>&#x2202;</mo><mi>t</mi></mrow></mfrac></mrow></math>
+    <div class="q">"…" = the same term for y and z. Cylinder (Eq. 2.26): the r-term becomes <i>(1/r) ∂/∂r (k r ∂T/∂r)</i>.</div>
+  </div>
+
+  <div class="box done">
+    <div class="lbl">Why this equation? — the simplification chain</div>
+    <div class="q">It is an energy balance on a tiny piece of material: conduction in − out + generation = storage. Cross out what the problem lets you drop:</div>
+    <div class="q"><b>steady</b> → right side = 0 · <b>1-D</b> → only x · <b>no generation</b> → q̇ = 0 · <b>constant k</b> → k moves out. Result:</div>
+    <math display="block" displaystyle="true"><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>T</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="1em"/><mo>&#x21D2;</mo><mspace width="1em"/><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>C</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub></mrow></math>
+    <div class="q">So in a plain steady wall, T is a <b>straight line</b>, and q″ is the same at every x.</div>
+  </div>
+
+  <div class="box done">
+    <div class="lbl">The 4 boundary conditions (Table 2.2), written at a surface x = 0</div>
+    <table>
+      <tr><th>BC type</th><th>Equation</th></tr>
+      <tr><td>1. Fixed temperature</td><td><math><mi>T</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><msub><mi>T</mi><mi>s</mi></msub></math></td></tr>
+      <tr><td>2. Fixed heat flux</td><td><math><mo>&#x2212;</mo><mi>k</mi><msub><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>|</mo></mrow><mn>0</mn></msub><mo>=</mo><msubsup><mi>q</mi><mi>s</mi><mo>&#x2033;</mo></msubsup></math></td></tr>
+      <tr><td>3. Adiabatic / insulated</td><td><math><msub><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>|</mo></mrow><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></td></tr>
+      <tr><td>4. Convection</td><td><math><mo>&#x2212;</mo><mi>k</mi><msub><mrow><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>|</mo></mrow><mn>0</mn></msub><mo>=</mo><mi>h</mi><mo>[</mo><msub><mi>T</mi><mi>&#x221E;</mi></msub><mo>&#x2212;</mo><mi>T</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>]</mo></math></td></tr>
+    </table>
+    <div class="q">BC 4 in words: the heat that conducts to the surface = the heat that convection carries away. It is the surface energy balance from Ch 1.</div>
+  </div>
+
+  <h3>Worked example — wall with both faces fixed</h3>
+  <p class="sub">Wall: L = 0.2 m, k = 1.2 W/m·K, T(0) = 80 °C, T(L) = 20 °C. Steady, 1-D, no generation.</p>
+  <div class="box done">
+    <div class="q">BC 1 twice: C₂ = 80, and C₁ = (20 − 80)/0.2 = −300 K/m. So T(x) = 80 − 300x (in the middle, T = 50 °C).</div>
+    <math display="block" displaystyle="true"><mrow><msup><mi>q</mi><mo>&#x2033;</mo></msup><mo>=</mo><mo>&#x2212;</mo><mi>k</mi><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mo>&#x2212;</mo><mn>1.2</mn><mo>(</mo><mo>&#x2212;</mo><mn>300</mn><mo>)</mo><mo>=</mo><mn>360</mn><mtext>&#xA0;W/m²</mtext></mrow></math>
+  </div>
+
+  <h3>Faded example — one face in air</h3>
+  <p class="sub">Wall: L = 0.1 m, k = 0.8 W/m·K. Left face fixed at 100 °C. Right face in air: h = 20 W/m²·K, T∞ = 20 °C. Steady, 1-D, no generation.</p>
+  <div class="fig">
+    <svg viewBox="0 0 420 150">
+      <rect x="150" y="15" width="90" height="120" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="195" y="80" text-anchor="middle" fill="var(--foreground)">k = 0.8</text>
+      <text x="60" y="70" fill="var(--foreground)">T = 100 °C</text>
+      <text x="252" y="60" fill="var(--foreground)">air: h = 20</text>
+      <text x="252" y="80" fill="var(--foreground)">T∞ = 20 °C</text>
+      <text x="252" y="110" fill="var(--destructive)">T₂ = ?</text>
+      <line x1="150" y1="145" x2="240" y2="145" stroke="var(--muted-foreground)"/>
+      <text x="195" y="12" text-anchor="middle" fill="var(--muted-foreground)">L = 0.1 m</text>
+    </svg>
+  </div>
+  <div class="box done">
+    <div class="lbl">Done for you</div>
+    <div class="q">T(x) is still a straight line, so the conduction flux through the wall is q″ = k(100 − T₂)/L. At the right face, BC 4 applies: conduction in = convection out.</div>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Write the BC-4 equation at the right face with numbers. Solve it for T₂, then find q″.</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mo>?</mo><mspace width="2em"/><msup><mi>q</mi><mo>&#x2033;</mo></msup><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

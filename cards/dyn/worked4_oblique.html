@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  h3{font-size:17px;margin:22px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 10px;line-height:1.5}
+  svg{width:100%;max-width:460px;height:auto;display:block;margin:6px auto}
+  svg text{font-family:var(--font-mono);font-size:13px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:15.5px;margin-top:6px;line-height:1.55}
+  math{font-size:23px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+  th{font-size:12px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body><div style="margin:0 0 10px;padding:10px 14px;border:1.5px dashed var(--warning);border-radius:var(--radius);color:var(--warning);font:600 15px var(--font-sans)">Unsolved — your turn. The answer is not shown here.</div>
+<div class="wrap">
+  <h2>Concept 6 — Oblique impact (15.4)</h2>
+  <p class="sub">Same as direct impact, but the velocities are at an angle. Split every velocity into x (along the line of impact) and y (along the contact plane). You get 4 unknowns, so you need 4 equations.</p>
+
+  <svg viewBox="0 0 320 150"><defs>
+    <marker id="a1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/></marker>
+    <marker id="a2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted-foreground)"/></marker></defs>
+    <line x1="20" y1="85" x2="300" y2="85" stroke="var(--muted-foreground)" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+    <text x="190" y="135" fill="var(--muted-foreground)">x: line of impact</text>
+    <line x1="160" y1="20" x2="160" y2="145" stroke="var(--muted-foreground)" stroke-dasharray="2 4"/>
+    <text x="166" y="32" fill="var(--muted-foreground)">y: contact plane</text>
+    <circle cx="135" cy="85" r="25" fill="var(--secondary)" stroke="var(--foreground)"/><text x="135" y="90" text-anchor="middle" fill="var(--foreground)">A</text>
+    <circle cx="188" cy="85" r="28" fill="var(--secondary)" stroke="var(--foreground)"/><text x="188" y="90" text-anchor="middle" fill="var(--foreground)">B</text>
+    <line x1="55" y1="125" x2="105" y2="96" stroke="var(--chart-1)" stroke-width="2.5" marker-end="url(#a1)"/>
+    <text x="20" y="140" fill="var(--chart-1)">v_A1, θ to x</text>
+  </svg>
+
+  <div class="box done">
+    <div class="lbl">Why these four equations?</div>
+    <div class="q">The contact force acts <b>only along x</b> (smooth bodies). So:</div>
+    <table><tr><th>#</th><th>Equation</th><th>Why</th></tr>
+      <tr><td>1</td><td>x: m<sub>A</sub>v<sub>Ax1</sub> + m<sub>B</sub>v<sub>Bx1</sub> = m<sub>A</sub>v<sub>Ax2</sub> + m<sub>B</sub>v<sub>Bx2</sub></td><td>Contact force is internal to A + B</td></tr>
+      <tr><td>2</td><td>x: e = (v<sub>Bx2</sub> − v<sub>Ax2</sub>) / (v<sub>Ax1</sub> − v<sub>Bx1</sub>)</td><td>e acts only along the line of impact</td></tr>
+      <tr><td>3</td><td>y: v<sub>Ay2</sub> = v<sub>Ay1</sub></td><td>No force on A along y</td></tr>
+      <tr><td>4</td><td>y: v<sub>By2</sub> = v<sub>By1</sub></td><td>No force on B along y</td></tr></table>
+    <div class="q"><b>Key point:</b> x is exactly Concept 5 (direct impact) with the x components. y does not change for each ball.</div>
+  </div>
+
+  <h3>Worked example</h3>
+  <p class="sub">Smooth disk A (2 kg) moves at 6 m/s, at 30° to the line of impact. Disk B (3 kg) is at rest. e = 0.6. Find both velocities after impact.</p>
+  <div class="box done">
+    <div class="lbl">Step 1 — split A</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mi>x</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>6</mn><mi>cos</mi><mn>30°</mn><mo>=</mo><mn>5.196</mn><mspace width="1.5em"/><msub><mi>v</mi><mrow><mi>A</mi><mi>y</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>6</mn><mi>sin</mi><mn>30°</mn><mo>=</mo><mn>3.0</mn></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 2 — x: momentum + e (Concept 5)</div>
+    <math display="block" displaystyle="true"><mrow><mn>2</mn><mo>(</mo><mn>5.196</mn><mo>)</mo><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn><msub><mi>v</mi><mrow><mi>A</mi><mi>x</mi><mn>2</mn></mrow></msub><mo>+</mo><mn>3</mn><msub><mi>v</mi><mrow><mi>B</mi><mi>x</mi><mn>2</mn></mrow></msub></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>B</mi><mi>x</mi><mn>2</mn></mrow></msub><mo>&#x2212;</mo><msub><mi>v</mi><mrow><mi>A</mi><mi>x</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>0.6</mn><mo>(</mo><mn>5.196</mn><mo>&#x2212;</mo><mn>0</mn><mo>)</mo></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mi>x</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>0.208</mn><mspace width="1.5em"/><msub><mi>v</mi><mrow><mi>B</mi><mi>x</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>3.326</mn><mtext>&#xA0;m/s</mtext></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 3 — y: no change</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mi>y</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>3.0</mn><mspace width="1.5em"/><msub><mi>v</mi><mrow><mi>B</mi><mi>y</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 4 — put the parts back together</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>=</mo><msqrt><msup><mn>0.208</mn><mn>2</mn></msup><mo>+</mo><msup><mn>3.0</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>3.01</mn><mtext>&#xA0;m/s</mtext></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>θ</mi><mi>A</mi></msub><mo>=</mo><msup><mi>tan</mi><mrow><mo>&#x2212;</mo><mn>1</mn></mrow></msup><mfrac><mn>3.0</mn><mn>0.208</mn></mfrac><mo>=</mo><mn>86.0°</mn><mspace width="1.5em"/><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>3.33</mn><mtext>&#xA0;m/s along +x</mtext></mrow></math>
+    <div class="q">Sanity check: A gave almost all its x motion to B, but kept all its y motion. So A now moves nearly straight along y. ✓<br><b>Trap:</b> never put the full speed (6 m/s) into the e equation. Only x components go there.</div>
+  </div>
+
+  <h3>Faded example</h3>
+  <p class="sub">Disk A (1 kg) moves at 4 m/s, at 30° above +x. Disk B (2 kg) moves at 3 m/s, at 45° above −x (up and to the left). e = 0.5. x is the line of impact; + to the right.</p>
+  <div class="box done">
+    <div class="lbl">Done for you — split and y</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mi>x</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>3.464</mn><mspace width="1.2em"/><msub><mi>v</mi><mrow><mi>A</mi><mi>y</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>2.0</mn><mspace width="1.2em"/><msub><mi>v</mi><mrow><mi>B</mi><mi>x</mi><mn>1</mn></mrow></msub><mo>=</mo><mo>&#x2212;</mo><mn>2.121</mn><mspace width="1.2em"/><msub><mi>v</mi><mrow><mi>B</mi><mi>y</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>2.121</mn></mrow></math>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mi>y</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>2.0</mn><mspace width="1.5em"/><msub><mi>v</mi><mrow><mi>B</mi><mi>y</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>2.121</mn></mrow></math>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Write the x momentum and e equations with numbers. Solve them. Then give the speed and angle (from +x) of each disk after impact.</div>
+    <math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mrow><mi>A</mi><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>θ</mi><mi>A</mi></msub><mo>=</mo><mo>?</mo><mspace width="2em"/><msub><mi>v</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>θ</mi><mi>B</mi></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

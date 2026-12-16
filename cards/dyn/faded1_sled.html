@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px}
+  .panels{display:flex;align-items:stretch;gap:8px}
+  .op{align-self:center}
+  .panel{flex:1;border:1px dashed var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center}
+  .op{font-size:26px;font-weight:700;color:var(--foreground)}
+  .ptitle{font-weight:600;font-size:15px;margin-bottom:4px}
+  .unk{display:inline-block;border:1.5px dashed var(--destructive);border-radius:6px;color:var(--destructive);font-family:var(--font-mono);font-weight:700;padding:2px 12px;font-size:14px}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:14px}
+  hr{border:none;border-top:1px solid var(--border);margin:18px 0}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .done{background:var(--secondary)}
+  .why{border:1px solid var(--chart-1)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600;color:var(--muted-foreground);display:flex;justify-content:space-between}
+  .you .lbl{color:var(--destructive)}
+  .why .lbl{color:var(--chart-1);margin-bottom:6px}
+  .hint{font-family:var(--font-mono);font-weight:400;font-size:13px;color:var(--muted-foreground)}
+  math{font-size:27px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  .why-grid{display:flex;gap:22px;flex-wrap:wrap}
+  .why-grid>div{flex:1 1 260px}
+  .chain{display:flex;flex-direction:column;gap:2px}
+  .chain math{font-size:23px;align-self:flex-start;margin-left:18px}
+  .step-note{font-size:13px;color:var(--muted-foreground);margin:2px 0 2px 2px}
+  .pick{border-left:3px solid var(--success);padding-left:10px;margin:6px 0 10px;font-size:15px;line-height:1.5}
+  .nope{border-left:3px solid var(--muted-foreground);padding-left:10px;margin:6px 0;font-size:15px;line-height:1.5;color:var(--muted-foreground)}
+  .nope b{color:var(--foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>Faded Example 1 — 5 kg Sled on Smooth Ice (Your Turn)</h2>
+  <p class="sub">Sliding right at 4 m/s · Constant 15 N wind pushes left for 3 s · Choose +x right</p>
+
+  <div class="panels">
+    <div class="panel">
+      <div class="ptitle">State 1 — given</div>
+      <svg viewBox="0 0 200 90">
+        <defs><marker id="m1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/></marker></defs>
+        <text x="100" y="16" text-anchor="middle" fill="var(--chart-1)">v₁ = 4 m/s</text>
+        <rect x="30" y="34" width="60" height="42" rx="5" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="60" y="60" text-anchor="middle" fill="var(--foreground)">5 kg</text>
+        <line x1="98" y1="55" x2="172" y2="55" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#m1)"/>
+        <line x1="10" y1="77" x2="190" y2="77" stroke="var(--foreground)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="op">+</div>
+    <div class="panel">
+      <div class="ptitle">Impulse — Step 4</div>
+      <svg viewBox="0 0 200 90">
+        <defs><marker id="m2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/></marker></defs>
+        <text x="100" y="16" text-anchor="middle" fill="var(--chart-2)">F = 15 N (3 s)</text>
+        <rect x="120" y="34" width="60" height="42" rx="5" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="150" y="60" text-anchor="middle" fill="var(--foreground)">5 kg</text>
+        <line x1="112" y1="55" x2="30" y2="55" stroke="var(--chart-2)" stroke-width="3" marker-end="url(#m2)"/>
+        <line x1="10" y1="77" x2="190" y2="77" stroke="var(--foreground)" stroke-width="2"/>
+      </svg>
+      <span class="unk">F·t = ?</span>
+    </div>
+    <div class="op">=</div>
+    <div class="panel">
+      <div class="ptitle">State 2 — Step 5</div>
+      <svg viewBox="0 0 200 90">
+        <rect x="70" y="34" width="60" height="42" rx="5" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="100" y="60" text-anchor="middle" fill="var(--foreground)">5 kg</text>
+        <line x1="10" y1="77" x2="190" y2="77" stroke="var(--foreground)" stroke-width="2"/>
+      </svg>
+      <span class="unk">v₂ = ?</span>
+    </div>
+  </div>
+  <div style="text-align:right;font-family:var(--font-mono);font-size:13px;color:var(--muted-foreground);margin-top:6px">+x →  ·  smooth ice: no friction</div>
+
+  <hr>
+
+  <div class="box why">
+    <div class="lbl">Why this equation?</div>
+    <div class="why-grid">
+      <div class="chain">
+        <div class="step-note">Start from Newton's 2nd law:</div>
+        <math displaystyle="true"><mi>F</mi><mo>=</mo><mi>m</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>
+        <div class="step-note">↓ multiply both sides by dt</div>
+        <math><mi>F</mi><mspace width="2px"/><mi>d</mi><mi>t</mi><mo>=</mo><mi>m</mi><mspace width="2px"/><mi>d</mi><mi>v</mi></math>
+        <div class="step-note">↓ add up over the 3 s (F is constant)</div>
+        <math><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>F</mi><mo>·</mo><mi>t</mi><mo>=</mo><mi>m</mi><msub><mi>v</mi><mn>2</mn></msub></math>
+      </div>
+      <div>
+        <div class="step-note">Match the method to the givens:</div>
+        <div class="pick"><b>Given:</b> force F and <b>time</b> t<br><b>Want:</b> velocity v₂<br>→ Impulse–Momentum links exactly these.</div>
+        <div class="nope"><b>Work–Energy:</b> needs force × <b>distance</b>. No distance is given.</div>
+        <div class="nope"><b>F = ma, then kinematics:</b> works, but needs 2 steps.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box done">
+    <div class="lbl">Steps 1–2 (done) — Axes (+x right) &amp; equation</div>
+    <math><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>F</mi><mo>·</mo><mi>t</mi><mo>=</mo><mi>m</mi><msub><mi>v</mi><mn>2</mn></msub></math>
+  </div>
+
+  <div class="box done">
+    <div class="lbl">Step 3 (done) — Start (moving right = +)</div>
+    <math><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>5</mn><mo>)</mo><mo>(</mo><mo>+</mo><mn>4</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>20</mn><mtext>&#x2009;kg·m/s</mtext></math>
+  </div>
+
+  <div class="box you">
+    <div class="lbl"><span>Step 4 (your turn) — Impulse (wind pushes left = −)</span><span class="hint">sign and units</span></div>
+    <math><mi>F</mi><mo>·</mo><mi>t</mi><mo>=</mo><mo>?</mo></math>
+  </div>
+
+  <div class="box you">
+    <div class="lbl"><span>Step 5 (your turn) — Final velocity</span><span class="hint">speed and direction</span></div>
+    <math><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mo>?</mo></math>
+  </div>
+</div>
+<script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

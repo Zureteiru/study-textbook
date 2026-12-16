@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px;line-height:1.5}
+  .fig{border:1px dashed var(--border);border-radius:var(--radius);padding:12px;max-width:460px;margin:0 auto}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:13px}
+  .givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-family:var(--font-mono);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600;color:var(--destructive)}
+  .q{font-size:16px;margin-top:6px;line-height:1.55}
+  math{font-size:27px;margin-top:6px;color:var(--destructive)}
+</style></head><body>
+<div class="wrap">
+  <h2>HT Cold check — electric heater rod (no hints)</h2>
+  <p class="sub">A horizontal electric heater rod, 20 mm in diameter and 0.4 m long, sits in still room air. At steady state its surface is at 200 °C. The air and the room walls are at 25 °C. Neglect heat loss from the two rod ends. What electric power does the rod use?</p>
+  <div class="fig">
+    <svg viewBox="0 0 420 170">
+      <rect x="6" y="6" width="408" height="158" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="5" stroke-dasharray="2 6"/>
+      <text x="250" y="32" fill="var(--muted-foreground)">walls, T_sur = 25 °C</text>
+      <text x="40" y="32" fill="var(--muted-foreground)">air, T∞ = 25 °C</text>
+      <rect x="60" y="70" width="300" height="30" rx="15" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="210" y="90" text-anchor="middle" fill="var(--foreground)">Ts = 200 °C, ε = 0.85</text>
+      <line x1="60" y1="125" x2="360" y2="125" stroke="var(--foreground)"/><line x1="60" y1="119" x2="60" y2="131" stroke="var(--foreground)"/><line x1="360" y1="119" x2="360" y2="131" stroke="var(--foreground)"/>
+      <text x="210" y="146" text-anchor="middle" fill="var(--foreground)">L = 0.4 m</text>
+      <text x="368" y="90" fill="var(--foreground)">D=20mm</text>
+      <path d="M40,85 l12,-6 l-6,10 l12,-6" fill="none" stroke="var(--warning)" stroke-width="2"/><text x="14" y="112" fill="var(--warning)">P = ?</text>
+    </svg>
+  </div>
+  <div class="givens"><span class="g">D = 20 mm</span><span class="g">L = 0.4 m</span><span class="g">Ts = 200 °C</span><span class="g">ε = 0.85</span><span class="g">h = 12 W/m²·K</span><span class="g">T∞ = T_sur = 25 °C</span></div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Find P. Show each part you add up, and say which surface area you use.</div>
+    <math display="block" displaystyle="true"><mrow><mi>P</mi><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px}
+  .fig{border:1px dashed var(--border);border-radius:var(--radius);padding:12px;background:#fff;max-width:420px;margin:0 auto}
+  .fig img{width:100%;display:block}
+  .givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-family:var(--font-mono);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600;color:var(--destructive);display:flex;justify-content:space-between}
+  .hint{font-family:var(--font-mono);font-weight:400;font-size:13px;color:var(--muted-foreground)}
+  .q{font-size:16px;margin-top:6px;line-height:1.55}
+  math{font-size:27px;margin-top:6px;color:var(--destructive)}
+</style></head><body>
+<div class="wrap">
+  <h2>Practice Problem — Hibbeler 15–8</h2>
+  <p class="sub">The 50 kg crate is pulled by the constant force P. It starts from rest and reaches 10 m/s in 5 s. The coefficient of kinetic friction between the crate and the ground is μₖ = 0.2. Find the magnitude of P.</p>
+
+  <div class="fig"><img src="prob_15-8.png" alt="Prob 15-8"></div>
+
+  <div class="givens">
+    <span class="g">m = 50 kg</span><span class="g">v₁ = 0</span><span class="g">v₂ = 10 m/s</span><span class="g">t = 5 s</span><span class="g">μₖ = 0.2</span><span class="g">P at 30°</span><span class="g">g = 9.81 m/s²</span>
+  </div>
+
+  <div class="box you">
+    <div class="lbl"><span>Solve the full problem on paper</span><span class="hint">5–15 min · send a photo</span></div>
+    <div class="q">Show: FBD · axes · equations for x and y · final answer with units.</div>
+    <math><mi>P</mi><mo>=</mo><mo>?</mo></math>
+  </div>
+</div>
+<script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>

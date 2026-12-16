@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px}
+  .panels{display:flex;gap:12px}
+  .panel{flex:1;border:1px dashed var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center}
+  .ptitle{font-weight:600;font-size:15px;margin-bottom:4px}
+  .unk{display:inline-block;border:1.5px dashed var(--destructive);border-radius:6px;color:var(--destructive);font-family:var(--font-mono);font-weight:700;padding:2px 12px;font-size:14px;margin-top:4px}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--font-mono);font-size:13px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600;color:var(--destructive);display:flex;justify-content:space-between}
+  .hint{font-family:var(--font-mono);font-weight:400;font-size:13px;color:var(--muted-foreground)}
+  .q{font-size:17px;margin-top:6px;line-height:1.5}
+  math{font-size:24px}
+</style></head><body>
+<div class="wrap">
+  <h2>Same Bounce, Two Surfaces</h2>
+  <p class="sub">0.4 kg ball · W = 3.9 N · lands at 10 m/s down · leaves at 5 m/s up · Δ(mv) = 6 N·s in both cases</p>
+
+  <div class="panels">
+    <div class="panel">
+      <div class="ptitle">A — Hard floor</div>
+      <svg viewBox="0 0 220 150">
+        <defs>
+          <marker id="vd" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="var(--chart-1)"/></marker>
+          <pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8L8,0" stroke="var(--muted-foreground)"/></pattern>
+        </defs>
+        <circle cx="110" cy="100" r="22" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <line x1="70" y1="40" x2="70" y2="105" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#vd)"/>
+        <text x="62" y="75" text-anchor="end" fill="var(--chart-1)">10 m/s</text>
+        <line x1="160" y1="95" x2="160" y2="55" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#vd)"/>
+        <text x="170" y="80" fill="var(--chart-1)">5 m/s</text>
+        <rect x="10" y="122" width="200" height="14" fill="url(#ha)"/>
+        <line x1="10" y1="122" x2="210" y2="122" stroke="var(--foreground)" stroke-width="2.5"/>
+        <text x="110" y="20" text-anchor="middle" fill="var(--muted-foreground)">contact Δt = 0.02 s</text>
+      </svg>
+      <span class="unk">W·Δt = ?</span>
+    </div>
+    <div class="panel">
+      <div class="ptitle">B — Soft mattress</div>
+      <svg viewBox="0 0 220 150">
+        <defs>
+          <marker id="vd2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="var(--chart-1)"/></marker>
+        </defs>
+        <circle cx="110" cy="100" r="22" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <line x1="70" y1="40" x2="70" y2="105" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#vd2)"/>
+        <text x="62" y="75" text-anchor="end" fill="var(--chart-1)">10 m/s</text>
+        <line x1="160" y1="95" x2="160" y2="55" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#vd2)"/>
+        <text x="170" y="80" fill="var(--chart-1)">5 m/s</text>
+        <path d="M10,122 Q110,132 210,122 L210,140 L10,140 Z" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+        <text x="110" y="20" text-anchor="middle" fill="var(--muted-foreground)">contact Δt = 0.5 s</text>
+      </svg>
+      <span class="unk">W·Δt = ?</span>
+    </div>
+  </div>
+
+  <div class="box you">
+    <div class="lbl"><span>Q1 — Compute W·Δt for A and for B</span><span class="hint">N·s</span></div>
+    <div class="q">Compare each one with the 6 N·s momentum change.</div>
+  </div>
+
+  <div class="box you">
+    <div class="lbl"><span>Q2 — In which case can you drop W, and why?</span><span class="hint">one sentence</span></div>
+    <div class="q">Say what must be true about the surface force compared to W.</div>
+  </div>
+</div>
+<script>(function(){function s(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s()})();</script></body></html>
