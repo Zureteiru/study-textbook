@@ -6,7 +6,7 @@
   .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 14px;line-height:1.5}
   .fig{border:1px dashed var(--border);border-radius:var(--radius);padding:12px;max-width:460px;margin:0 auto}
   svg{width:100%;height:auto;display:block}
-  svg text{font-family:var(--font-mono);font-size:13px}
+  svg text{font-family:var(--font-sans);font-size:14px}
   .box{border-radius:var(--radius);padding:12px 18px;margin-top:12px}
   .you{border:1.5px dashed var(--destructive)}
   .lbl{font-size:14px;font-weight:600;color:var(--destructive)}
@@ -18,12 +18,12 @@
   <div class="fig">
     <svg viewBox="0 0 420 220">
       <rect x="6" y="6" width="408" height="208" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="5" stroke-dasharray="2 6"/>
-      <text x="280" y="34" fill="var(--muted-foreground)">room walls, T_sur</text>
+      <text x="280" y="34" fill="var(--muted-foreground)">room walls, <tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">sur</tspan></text>
       <text x="300" y="200" fill="var(--muted-foreground)">still air, T∞</text>
       <circle cx="160" cy="110" r="70" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
       <circle cx="160" cy="110" r="52" fill="var(--warning-surface, var(--muted))" stroke="var(--foreground)" stroke-width="2"/>
       <text x="160" y="106" text-anchor="middle" fill="var(--foreground)">steam</text>
-      <text x="160" y="124" text-anchor="middle" fill="var(--foreground)">T_steam</text>
+      <text x="160" y="124" text-anchor="middle" fill="var(--foreground)"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">steam</tspan></text>
       <text x="160" y="196" text-anchor="middle" fill="var(--muted-foreground)">steel wall</text>
     </svg>
   </div>
