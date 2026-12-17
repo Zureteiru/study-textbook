@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  h3{font-size:17px;margin:18px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:14.5px;margin:0 0 10px;line-height:1.45}
+  svg{width:100%;max-width:540px;height:auto;display:block;margin:6px auto}
+  svg text{font-family:var(--font-sans);font-size:13.5px}
+  .box{border-radius:var(--radius);padding:11px 16px;margin-top:9px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:14.5px;margin-top:5px;line-height:1.5}
+  math{font-size:22px;margin-top:5px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>Concept 7 — Angular impulse and momentum (15.5–15.7)</h2>
+  <p class="sub">Take the moment of linear impulse and momentum about a fixed point <i>O</i> (CCW +).</p>
+
+  <svg viewBox="0 0 480 172">
+    <defs>
+      <marker id="a-v" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/>
+      </marker>
+      <marker id="a-f" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/>
+      </marker>
+    </defs>
+
+    <!-- CCW + badge -->
+    <rect x="12" y="10" width="60" height="24" rx="6" fill="var(--secondary)" stroke="var(--border)"/>
+    <text x="42" y="26" text-anchor="middle" font-weight="600" fill="var(--foreground)">CCW +</text>
+
+    <!-- Circular path centered at O (110, 96), r = 56 -->
+    <circle cx="110" cy="96" r="56" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+    <!-- Radius line and right-angle tick at particle -->
+    <line x1="110" y1="96" x2="166" y2="96" stroke="var(--foreground)" stroke-width="1.5"/>
+    <polyline points="158,96 158,88 166,88" fill="none" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+    <text x="137" y="114" text-anchor="middle" font-style="italic" fill="var(--foreground)">r</text>
+
+    <!-- Pivot O -->
+    <circle cx="110" cy="96" r="4" fill="var(--foreground)"/>
+    <text x="108" y="115" text-anchor="middle" font-style="italic" font-weight="600" fill="var(--foreground)">O</text>
+
+    <!-- CCW couple arc M_O around O -->
+    <path d="M 122,75 A 24,24 0 0,0 87,89" fill="none" stroke="var(--chart-2)" stroke-width="2.2" marker-end="url(#a-f)"/>
+    <text x="84" y="64" text-anchor="end" font-weight="600" fill="var(--chart-2)"><tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">O</tspan></text>
+
+    <!-- Particle m and upward tangent momentum mv -->
+    <circle cx="166" cy="96" r="7.5" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.8"/>
+    <text x="180" y="101" font-style="italic" fill="var(--foreground)">m</text>
+    <line x1="166" y1="88" x2="166" y2="30" stroke="var(--chart-1)" stroke-width="2.5" marker-end="url(#a-v)"/>
+    <text x="176" y="46" font-weight="600" fill="var(--chart-1)"><tspan font-style="italic">mv</tspan></text>
+
+    <!-- Separator -->
+    <line x1="226" y1="14" x2="226" y2="158" stroke="var(--border)" stroke-width="1"/>
+
+    <!-- Three callout rules stacked on the right -->
+    <text x="244" y="34" font-weight="600" fill="var(--foreground)">Force through <tspan font-style="italic">O</tspan> (radial):</text>
+    <text x="244" y="52" fill="var(--muted-foreground)"><tspan font-style="italic">d</tspan> = 0  →  <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">O</tspan> = 0</text>
+
+    <text x="244" y="82" font-weight="600" fill="var(--chart-2)">Tangential force <tspan font-style="italic">F</tspan>:</text>
+    <text x="244" y="100" fill="var(--muted-foreground)"><tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">O</tspan> = <tspan font-style="italic">r</tspan> · <tspan font-style="italic">F</tspan></text>
+
+    <text x="244" y="130" font-weight="600" fill="var(--chart-2)">Pure couple <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">O</tspan>:</text>
+    <text x="244" y="148" fill="var(--muted-foreground)">adds directly (+ if CCW)</text>
+  </svg>
+
+  <div class="box done">
+    <div class="lbl">Why these equations?</div>
+    <table>
+      <tr><th>Equation</th><th>When &amp; Why</th></tr>
+      <tr>
+        <td><i>H</i><sub>O</sub> = <i>d</i> · <i>m</i> <i>v</i>  (kg·m<sup>2</sup>/s)</td>
+        <td>Only velocity perpendicular to <i>r</i> counts. Radial speed <i>v</i><sub>r</sub> passes through <i>O</i> (<i>d</i> = 0).</td>
+      </tr>
+      <tr>
+        <td>(<i>H</i><sub>O</sub>)<sub>1</sub> + ∑ ∫ <i>M</i><sub>O</sub> d<i>t</i> = (<i>H</i><sub>O</sub>)<sub>2</sub></td>
+        <td>Use when forces or moments act over <b>time</b> around fixed point <i>O</i>. Pin reactions at <i>O</i> and radial forces drop out automatically.</td>
+      </tr>
+      <tr>
+        <td>(<i>H</i><sub>O</sub>)<sub>1</sub> = (<i>H</i><sub>O</sub>)<sub>2</sub></td>
+        <td>Holds whenever ∑<i>M</i><sub>O</sub> = 0 (e.g., central force toward <i>O</i>), even if linear momentum is <b>not</b> conserved.</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Worked example</h3>
+  <p class="sub">Two identical 2 kg spheres sit on opposite ends of a light rod at <i>r</i> = 0.5 m from pin <i>O</i> on a smooth horizontal plane. Initial speed is <i>v</i><sub>1</sub> = 2 m/s CCW. A CCW couple <i>M</i><sub>O</sub> = (4<i>t</i>) N·m acts from <i>t</i> = 0 to 3 s. Find <i>v</i><sub>2</sub>.</p>
+
+  <div class="box done">
+    <div class="lbl">Step 1 — choose pivot <i>O</i> (CCW +) and drop zero-moment forces</div>
+    <div class="q">Weights and normal forces act vertically (parallel to the pivot axis). Pin and rod forces pass through <i>O</i> (<i>d</i> = 0). Only the couple <i>M</i><sub>O</sub> = 4<i>t</i> creates angular impulse.</div>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 2 — initial angular momentum (2 spheres, both CCW +)</div>
+    <math display="block" displaystyle="true"><mrow><msub><mrow><mo>(</mo><msub><mi>H</mi><mi>O</mi></msub><mo>)</mo></mrow><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>&#xB7;</mo><mi>r</mi><mo>&#xB7;</mo><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>(</mo><mn>0.5</mn><mo>)</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>(</mo><mo>+</mo><mn>2</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>4.0</mn><mtext>&#xA0;kg</mtext><mo>&#xB7;</mo><msup><mtext>m</mtext><mn>2</mn></msup><mtext>/s</mtext></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 3 — angular impulse (0 to 3 s)</div>
+    <math display="block" displaystyle="true"><mrow><mo>&#x2211;</mo><msubsup><mo>&#x222B;</mo><mn>0</mn><mn>3</mn></msubsup><msub><mi>M</mi><mi>O</mi></msub><mspace width="0.2em"/><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mo>&#x222B;</mo><mn>0</mn><mn>3</mn></msubsup><mn>4</mn><mi>t</mi><mspace width="0.2em"/><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo>[</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mo>]</mo></mrow><mn>0</mn><mn>3</mn></msubsup><mo>=</mo><mo>+</mo><mn>18.0</mn><mtext>&#xA0;N</mtext><mo>&#xB7;</mo><mtext>m</mtext><mo>&#xB7;</mo><mtext>s</mtext></mrow></math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 4 — solve for <i>v</i><sub>2</sub></div>
+    <math display="block" displaystyle="true"><mrow><mo>+</mo><mn>4.0</mn><mo>+</mo><mn>18.0</mn><mo>=</mo><mn>2</mn><mo>(</mo><mn>0.5</mn><mo>)</mo><mo>(</mo><mn>2</mn><mo>)</mo><msub><mi>v</mi><mn>2</mn></msub><mspace width="1.2em"/><mo>&#x21D2;</mo><mspace width="1.2em"/><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mn>11.0</mn><mtext>&#xA0;m/s CCW</mtext></mrow></math>
+    <div class="q">Sanity check: 1 N·m·s = 1 kg·m<sup>2</sup>/s, and the CCW couple speeds up the CCW rotation (11.0 &gt; 2 m/s). ✓<br><b>Trap:</b> include the factor of 2 for two identical spheres; each one adds <i>r m v</i> in the same CCW sense.</div>
+  </div>
+
+  <h3>Faded example</h3>
+  <p class="sub">A 3 kg collar moves CCW on a smooth horizontal circular track (<i>r</i> = 0.6 m, center <i>O</i>) at <i>v</i><sub>1</sub> = 1.5 m/s. A constant tangential force <i>F</i> = 7.5 N pushes CCW, and a constant resisting couple <i>M</i><sub>drag</sub> = 1.8 N·m acts CW about <i>O</i>, both for <i>t</i> = 4 s. Find <i>v</i><sub>2</sub>.</p>
+
+  <div class="box done">
+    <div class="lbl">Done for you — Steps 1 &amp; 2 (CCW + about <i>O</i>)</div>
+    <div class="q">Track normal passes through <i>O</i> (<i>d</i> = 0); weight and vertical support act vertically.</div>
+    <math display="block" displaystyle="true"><mrow><msub><mrow><mo>(</mo><msub><mi>H</mi><mi>O</mi></msub><mo>)</mo></mrow><mn>1</mn></msub><mo>=</mo><mi>r</mi><mo>&#xB7;</mo><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>0.6</mn><mo>)</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>(</mo><mo>+</mo><mn>1.5</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>2.7</mn><mtext>&#xA0;kg</mtext><mo>&#xB7;</mo><msup><mtext>m</mtext><mn>2</mn></msup><mtext>/s</mtext></mrow></math>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn — Steps 3 &amp; 4</div>
+    <div class="q">Step 3: Find the net angular impulse over <i>t</i> = 4 s (mind the signs of <i>rF</i> vs <i>M</i><sub>drag</sub>, include units).<br>Step 4: Solve for <i>v</i><sub>2</sub> (magnitude, units, and direction CCW or CW).</div>
+    <math display="block" displaystyle="true"><mrow><mo>&#x2211;</mo><msubsup><mo>&#x222B;</mo><mn>0</mn><mn>4</mn></msubsup><msub><mi>M</mi><mi>O</mi></msub><mspace width="0.2em"/><mi>d</mi><mi>t</mi><mo>=</mo><mo>?</mo><mspace width="2.2em"/><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div>
+<script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

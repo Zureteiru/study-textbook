@@ -1,0 +1,192 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+  h2{font-size:19px;margin:0 0 4px;font-weight:700}
+  h3{font-size:16.5px;margin:14px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:14px;margin:0 0 8px;line-height:1.45}
+  svg{width:100%;max-width:660px;height:auto;display:block;margin:6px auto}
+  svg text{font-family:var(--font-sans);font-size:12.5px}
+  .box{border-radius:var(--radius);padding:10px 15px;margin-top:8px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:13.5px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:14px;margin-top:4px;line-height:1.45}
+  math{font-size:20px;margin-top:4px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:5px}
+  td,th{padding:5px 7px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>HT Ch 3.3 — Cylindrical thermal resistance</h2>
+  <p class="sub">In a pipe or cylinder, area <i>A</i>(<i>r</i>) = 2π<i>rL</i> grows outward. Total heat rate <i>q</i> (W) and per-length rate <i>q</i>′ (W/m) stay constant across every layer — not heat flux <i>q</i>″.</p>
+
+  <div class="box done">
+    <div class="lbl">Formula sheet (Incropera 8e, Ch 3.3 — open book)</div>
+    <table>
+      <tr><th>Term</th><th>Total <i>R</i> (K/W)</th><th>Per-length <i>R</i>′ (m·K/W)</th><th>Eq. (Incropera)</th></tr>
+      <tr><td>Cylinder conduction</td><td>ln(<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>) / (2π<i>Lk</i>)</td><td>ln(<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>) / (2π<i>k</i>)</td><td>3.33 (p. 137)</td></tr>
+      <tr><td>Convection at radius <i>r</i></td><td>1 / (2π<i>rLh</i>)</td><td>1 / (2π<i>rh</i>)</td><td>3.9 / 3.34 (p. 137)</td></tr>
+      <tr><td>Composite pipe &amp; <i>U</i></td><td><i>q</i> = Δ<i>T</i><sub>∞</sub> / <i>R</i><sub>tot</sub></td><td><i>q</i>′ = Δ<i>T</i><sub>∞</sub> / <i>R</i>′<sub>tot</sub>,  <i>U</i><sub>1</sub><i>A</i><sub>1</sub> = 1/<i>R</i><sub>tot</sub></td><td>3.34–3.37 (p. 137–138)</td></tr>
+      <tr><td>Critical radius</td><td colspan="2"><i>r</i><sub>cr</sub> = <i>k</i> / <i>h</i>  (insulation reduces loss only when outer <i>r</i> &gt; <i>r</i><sub>cr</sub>)</td><td>Ex. 3.5 (p. 139–140)</td></tr>
+    </table>
+    <div class="q"><b>Why this equation?</b> Never use <i>R</i>″ (per m<sup>2</sup>) on a cylinder because area changes with <i>r</i>. Use <i>R</i> when <i>L</i> is given, or <i>R</i>′ for <i>q</i>′ (W/m). Inside ln(), <i>r</i><sub>2</sub>/<i>r</i><sub>1</sub> = <i>D</i><sub>2</sub>/<i>D</i><sub>1</sub>.</div>
+  </div>
+
+  <h3>Worked example — insulated hot-water pipe</h3>
+  <p class="sub">Steel pipe (<i>r</i><sub>1</sub> = 25 mm, <i>r</i><sub>2</sub> = 30 mm, <i>k</i> = 45 W/m·K) + insulation (<i>r</i><sub>3</sub> = 50 mm, <i>k</i> = 0.05 W/m·K). Water 90 °C (<i>h</i><sub>i</sub> = 200 W/m<sup>2</sup>·K), air 20 °C (<i>h</i><sub>o</sub> = 10 W/m<sup>2</sup>·K). Find <i>q</i>′ and <i>T</i><sub>s,o</sub>.</p>
+
+  <svg viewBox="0 0 620 165">
+    <defs>
+      <marker id="q-w" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/>
+      </marker>
+    </defs>
+
+    <!-- Pipe cross-section centered at (115, 86) -->
+    <circle cx="115" cy="86" r="60" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <circle cx="115" cy="86" r="37" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <circle cx="115" cy="86" r="24" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <text x="115" y="90" text-anchor="middle" font-weight="600" fill="var(--chart-2)">90 °C</text>
+
+    <!-- Radii leaders on left -->
+    <line x1="48" y1="26" x2="98" y2="69" stroke="var(--muted-foreground)" stroke-width="1"/>
+    <circle cx="98" cy="69" r="2.2" fill="var(--foreground)"/>
+    <text x="6" y="28" fill="var(--foreground)"><tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 25</text>
+
+    <line x1="48" y1="86" x2="78" y2="86" stroke="var(--muted-foreground)" stroke-width="1"/>
+    <circle cx="78" cy="86" r="2.2" fill="var(--foreground)"/>
+    <text x="6" y="90" fill="var(--foreground)"><tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan> = 30</text>
+
+    <line x1="48" y1="146" x2="74" y2="129" stroke="var(--muted-foreground)" stroke-width="1"/>
+    <circle cx="74" cy="129" r="2.2" fill="var(--foreground)"/>
+    <text x="6" y="150" fill="var(--foreground)"><tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">3</tspan> = 50 mm</text>
+
+    <!-- Heat arrow & outer surface -->
+    <line x1="158" y1="54" x2="195" y2="34" stroke="var(--chart-2)" stroke-width="2.2" marker-end="url(#q-w)"/>
+    <text x="188" y="24" text-anchor="middle" font-weight="600" fill="var(--chart-2)"><tspan font-style="italic">q</tspan>′</text>
+    <circle cx="175" cy="86" r="3" fill="var(--chart-2)"/>
+    <text x="184" y="90" font-weight="600" fill="var(--chart-2)"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">s,o</tspan></text>
+    <text x="195" y="130" text-anchor="middle" fill="var(--muted-foreground)">20 °C air</text>
+
+    <!-- Vertical divider -->
+    <line x1="230" y1="12" x2="230" y2="152" stroke="var(--border)" stroke-width="1"/>
+
+    <!-- 4-resistor series thermal circuit -->
+    <g stroke="var(--foreground)" stroke-width="1.5" fill="none">
+      <line x1="252" y1="86" x2="268" y2="86"/><path d="M268 86l5-10 10 20 10-20 10 20 5-10"/><line x1="308" y1="86" x2="328" y2="86"/>
+      <line x1="328" y1="86" x2="342" y2="86"/><path d="M342 86l5-10 10 20 10-20 10 20 5-10"/><line x1="382" y1="86" x2="402" y2="86"/>
+      <line x1="402" y1="86" x2="416" y2="86"/><path d="M416 86l5-10 10 20 10-20 10 20 5-10"/><line x1="456" y1="86" x2="476" y2="86"/>
+      <line x1="476" y1="86" x2="490" y2="86"/><path d="M490 86l5-10 10 20 10-20 10 20 5-10"/><line x1="530" y1="86" x2="554" y2="86"/>
+    </g>
+    <g fill="var(--chart-2)">
+      <circle cx="252" cy="86" r="3.5"/><circle cx="328" cy="86" r="3.5"/><circle cx="402" cy="86" r="3.5"/><circle cx="476" cy="86" r="4"/><circle cx="554" cy="86" r="3.5"/>
+    </g>
+    <g fill="var(--foreground)" text-anchor="middle">
+      <text x="252" y="64">90 °C</text>
+      <text x="328" y="64"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">s,i</tspan></text>
+      <text x="402" y="64"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+      <text x="476" y="64" font-weight="700" fill="var(--chart-2)"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">s,o</tspan></text>
+      <text x="554" y="64">20 °C</text>
+    </g>
+    <g fill="var(--muted-foreground)" text-anchor="middle">
+      <text x="288" y="116"><tspan font-style="italic">R</tspan>′<tspan baseline-shift="sub" font-size="75%">i</tspan></text>
+      <text x="362" y="116"><tspan font-style="italic">R</tspan>′<tspan baseline-shift="sub" font-size="75%">st</tspan></text>
+      <text x="436" y="116"><tspan font-style="italic">R</tspan>′<tspan baseline-shift="sub" font-size="75%">ins</tspan></text>
+      <text x="510" y="116"><tspan font-style="italic">R</tspan>′<tspan baseline-shift="sub" font-size="75%">o</tspan></text>
+      <text x="402" y="146">Series circuit: same <tspan font-style="italic">q</tspan>′ passes through all four resistances.</text>
+    </g>
+  </svg>
+
+  <div class="box done">
+    <div class="lbl">Step 1 — per-length resistances (m·K/W)</div>
+    <math display="block" displaystyle="true"><mrow>
+      <msubsup><mi>R</mi><mtext>i</mtext><mo>′</mo></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mo>(</mo><mn>0.025</mn><mo>)</mo><mo>(</mo><mn>200</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0.0318</mn>
+      <mspace width="1.2em"/>
+      <msubsup><mi>R</mi><mtext>st</mtext><mo>′</mo></msubsup><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>(</mo><mn>30</mn><mo>/</mo><mn>25</mn><mo>)</mo></mrow><mrow><mn>2</mn><mi>π</mi><mo>(</mo><mn>45</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0.000645</mn>
+    </math>
+    <math display="block" displaystyle="true"><mrow>
+      <msubsup><mi>R</mi><mtext>ins</mtext><mo>′</mo></msubsup><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>(</mo><mn>50</mn><mo>/</mo><mn>30</mn><mo>)</mo></mrow><mrow><mn>2</mn><mi>π</mi><mo>(</mo><mn>0.05</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>1.6260</mn>
+      <mspace width="1.2em"/>
+      <msubsup><mi>R</mi><mtext>o</mtext><mo>′</mo></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mo>(</mo><mn>0.050</mn><mo>)</mo><mo>(</mo><mn>10</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0.3183</mn>
+    </math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 2 &amp; Step 3 — total resistance, heat rate, and outer surface temperature</div>
+    <math display="block" displaystyle="true"><mrow>
+      <msubsup><mi>R</mi><mtext>tot</mtext><mo>′</mo></msubsup><mo>=</mo><mn>1.9768</mn><mtext>&#xA0;m·K/W</mtext>
+      <mspace width="1.5em"/>
+      <msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>90</mn><mo>−</mo><mn>20</mn></mrow><mn>1.9768</mn></mfrac><mo>=</mo><mn>35.41</mn><mtext>&#xA0;W/m</mtext>
+    </math>
+    <math display="block" displaystyle="true"><mrow>
+      <msub><mi>T</mi><mrow><mtext>s</mtext><mo>,</mo><mtext>o</mtext></mrow></msub><mo>=</mo><mn>20</mn><mo>+</mo><mn>35.41</mn><mo>(</mo><mn>0.3183</mn><mo>)</mo><mo>=</mo><mn>31.27</mn><mtext>&#xA0;°C</mtext>
+    </math>
+    <div class="q">Size check: <i>T</i><sub>s,o</sub> = 31.3 °C lies near ambient 20 °C because the insulation holds 82% of total resistance. Also <i>r</i><sub>cr</sub> = <i>k</i>/<i>h</i><sub>o</sub> = 0.05/10 = 5.0 mm &lt; <i>r</i><sub>2</sub> (30 mm), so adding insulation cuts heat loss. ✓</div>
+  </div>
+
+  <h3>Faded example — insulated steam pipe (your turn)</h3>
+  <p class="sub">Steel pipe (<i>r</i><sub>1</sub> = 40 mm, <i>r</i><sub>2</sub> = 45 mm, <i>k</i> = 50 W/m·K) + mineral wool (<i>r</i><sub>3</sub> = 75 mm, <i>k</i> = 0.04 W/m·K). Steam 140 °C (<i>h</i><sub>i</sub> = 400 W/m<sup>2</sup>·K), air 25 °C (<i>h</i><sub>o</sub> = 12 W/m<sup>2</sup>·K).</p>
+
+  <svg viewBox="0 0 620 155">
+    <defs>
+      <marker id="q-f" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0,0L10,5L0,10z" fill="var(--destructive)"/>
+      </marker>
+    </defs>
+
+    <!-- Pipe cross-section centered at (126, 80) -->
+    <circle cx="126" cy="80" r="60" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <circle cx="126" cy="80" r="36" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <circle cx="126" cy="80" r="24" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <text x="126" y="84" text-anchor="middle" font-weight="600" fill="var(--foreground)">140 °C</text>
+
+    <!-- Radii leaders -->
+    <line x1="58" y1="22" x2="109" y2="63" stroke="var(--muted-foreground)" stroke-width="1"/>
+    <circle cx="109" cy="63" r="2.2" fill="var(--foreground)"/>
+    <text x="6" y="24" fill="var(--foreground)"><tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 40</text>
+
+    <line x1="58" y1="80" x2="90" y2="80" stroke="var(--muted-foreground)" stroke-width="1"/>
+    <circle cx="90" cy="80" r="2.2" fill="var(--foreground)"/>
+    <text x="6" y="84" fill="var(--foreground)"><tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan> = 45</text>
+
+    <line x1="58" y1="138" x2="84" y2="122" stroke="var(--muted-foreground)" stroke-width="1"/>
+    <circle cx="84" cy="122" r="2.2" fill="var(--foreground)"/>
+    <text x="6" y="142" fill="var(--foreground)"><tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">3</tspan> = 75 mm</text>
+
+    <!-- Unknown heat rate & Ts,o -->
+    <line x1="168" y1="49" x2="210" y2="30" stroke="var(--destructive)" stroke-width="2.2" marker-end="url(#q-f)"/>
+    <text x="206" y="22" text-anchor="middle" font-weight="700" fill="var(--destructive)"><tspan font-style="italic">q</tspan>′ = ?</text>
+    <circle cx="186" cy="80" r="3" fill="var(--destructive)"/>
+    <text x="195" y="84" font-weight="700" fill="var(--destructive)"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">s,o</tspan> = ?</text>
+    <text x="195" y="124" fill="var(--muted-foreground)">25 °C air</text>
+
+    <!-- Divider + Givens summary -->
+    <line x1="258" y1="12" x2="258" y2="144" stroke="var(--border)" stroke-width="1"/>
+    <text x="274" y="26" font-weight="700" fill="var(--foreground)">Givens (steady, 1D radial)</text>
+    <text x="274" y="48" fill="var(--foreground)">• Steam: <tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">∞,i</tspan> = 140 °C, <tspan font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="75%">i</tspan> = 400 W/m²·K</text>
+    <text x="274" y="68" fill="var(--foreground)">• Steel: <tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 40 → <tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan> = 45 mm, <tspan font-style="italic">k</tspan> = 50 W/m·K</text>
+    <text x="274" y="88" fill="var(--foreground)">• Wool: <tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan> = 45 → <tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="75%">3</tspan> = 75 mm, <tspan font-style="italic">k</tspan> = 0.04 W/m·K</text>
+    <text x="274" y="108" fill="var(--foreground)">• Outside air: <tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">∞,o</tspan> = 25 °C, <tspan font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="75%">o</tspan> = 12 W/m²·K</text>
+    <text x="274" y="136" font-weight="700" fill="var(--destructive)">Find: <tspan font-style="italic">R</tspan>′<tspan baseline-shift="sub" font-size="75%">tot</tspan> = ?,   <tspan font-style="italic">q</tspan>′ = ?,   <tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">s,o</tspan> = ?</text>
+  </svg>
+
+  <div class="box done">
+    <div class="lbl">Done for you — first resistance</div>
+    <div class="q">Convert mm to m inside 2π<i>rh</i>:</div>
+    <math display="block" displaystyle="true"><mrow>
+      <msubsup><mi>R</mi><mtext>i</mtext><mo>′</mo></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mo>(</mo><mn>0.040</mn><mo>)</mo><mo>(</mo><mn>400</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0.0099</mn><mtext>&#xA0;m·K/W</mtext>
+    </math>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Compute the other three <i>R</i>′ terms, sum <i>R</i>′<sub>tot</sub>, then solve for heat loss <i>q</i>′ and outer wool surface temperature <i>T</i><sub>s,o</sub>.</div>
+    <math display="block" displaystyle="true"><mrow>
+      <msubsup><mi>R</mi><mtext>tot</mtext><mo>′</mo></msubsup><mo>=</mo><mo>?</mo><mspace width="1.6em"/>
+      <msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mo>?</mo><mspace width="1.6em"/>
+      <msub><mi>T</mi><mrow><mtext>s</mtext><mo>,</mo><mtext>o</mtext></mrow></msub><mo>=</mo><mo>?</mo>
+    </math>
+  </div>
+</div>
+<script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

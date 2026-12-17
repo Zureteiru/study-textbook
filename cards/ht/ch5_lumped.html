@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+  h2{font-size:19px;margin:0 0 4px;font-weight:700}
+  h3{font-size:16.5px;margin:14px 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:14px;margin:0 0 8px;line-height:1.45}
+  svg{width:100%;max-width:660px;height:auto;display:block;margin:6px auto}
+  svg text{font-family:var(--font-sans);font-size:12.5px}
+  .box{border-radius:var(--radius);padding:10px 15px;margin-top:8px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:13.5px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:14px;margin-top:4px;line-height:1.45}
+  math{font-size:20px;margin-top:4px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:5px}
+  td,th{padding:5px 7px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>HT Ch 5.1–5.3 — Lumped capacitance &amp; Biot number</h2>
+  <p class="sub">When a solid cools or heats so evenly that its internal temperature is nearly uniform, <i>T</i> depends only on time <i>t</i> (not position <i>x</i>).</p>
+
+  <div class="box done">
+    <div class="lbl">Formula sheet (Incropera 8e, Ch 5.1–5.2 — open book)</div>
+    <table>
+      <tr><th>Concept</th><th>Equation</th><th>Notes / Eq. (Incropera)</th></tr>
+      <tr><td>Characteristic length</td><td><i>L</i><sub>c</sub> = <i>V</i> / <i>A</i><sub>s</sub></td><td>Wall (2<i>L</i>, both faces) → <i>L</i>; long cyl → <i>r</i><sub>o</sub>/2; sphere → <i>r</i><sub>o</sub>/3 = <i>D</i>/6 (p. 285)</td></tr>
+      <tr><td>Biot check (first!)</td><td>Bi = <i>h L</i><sub>c</sub> / <i>k</i> &lt; 0.1</td><td>Valid only if Bi &lt; 0.1; else use Ch 5.5–5.6 (Eq. 5.10, p. 284)</td></tr>
+      <tr><td>Temperature decay</td><td>(<i>T</i> − <i>T</i><sub>∞</sub>) / (<i>T</i><sub>i</sub> − <i>T</i><sub>∞</sub>) = exp(−<i>t</i> / <i>τ</i><sub>t</sub>)</td><td>Time constant <i>τ</i><sub>t</sub> = <i>ρ V c</i> / (<i>h A</i><sub>s</sub>) = <i>ρ L</i><sub>c</sub> <i>c</i> / <i>h</i> (Eq. 5.6–5.7, p. 282)</td></tr>
+      <tr><td>Total heat transferred</td><td><i>Q</i> = <i>ρ V c</i> (<i>T</i><sub>i</sub> − <i>T</i>)</td><td>Or <i>ρ V c</i> (<i>T</i><sub>i</sub> − <i>T</i><sub>∞</sub>) [1 − exp(−<i>t</i> / <i>τ</i><sub>t</sub>)] (Eq. 5.8b, p. 283)</td></tr>
+    </table>
+  </div>
+
+  <svg viewBox="0 0 620 152">
+    <defs>
+      <marker id="a-cool" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+        <path d="M0,0L9,4.5L0,9z" fill="var(--chart-2)"/>
+      </marker>
+    </defs>
+
+    <!-- Left sub-panel A: Bi < 0.1 -->
+    <text x="78" y="18" text-anchor="middle" font-weight="700" fill="var(--chart-2)">Bi &lt; 0.1: Lumped OK</text>
+    <rect x="22" y="30" width="58" height="84" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.3"/>
+    <rect x="80" y="30" width="56" height="84" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <path d="M 24,46 L 80,48 Q 92,98 132,102" fill="none" stroke="var(--chart-2)" stroke-width="2.6"/>
+    <text x="51" y="72" text-anchor="middle" fill="var(--muted-foreground)">solid</text>
+    <text x="108" y="72" text-anchor="middle" fill="var(--muted-foreground)">fluid</text>
+    <text x="78" y="134" text-anchor="middle" fill="var(--foreground)">Flat <tspan font-style="italic">T</tspan> inside solid</text>
+
+    <!-- Left sub-panel B: Bi > 1 -->
+    <text x="232" y="18" text-anchor="middle" font-weight="700" fill="var(--destructive)">Bi &gt; 1: Lumped fails</text>
+    <rect x="176" y="30" width="58" height="84" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.3"/>
+    <rect x="234" y="30" width="56" height="84" fill="none" stroke="var(--border)" stroke-dasharray="3 3"/>
+    <path d="M 178,44 Q 214,48 234,90 Q 246,101 286,104" fill="none" stroke="var(--destructive)" stroke-width="2.6"/>
+    <text x="205" y="72" text-anchor="middle" fill="var(--muted-foreground)">solid</text>
+    <text x="262" y="72" text-anchor="middle" fill="var(--muted-foreground)">fluid</text>
+    <text x="232" y="134" text-anchor="middle" fill="var(--foreground)">Steep internal drop</text>
+
+    <!-- Vertical divider -->
+    <line x1="312" y1="10" x2="312" y2="142" stroke="var(--border)" stroke-width="1"/>
+
+    <!-- Right: Worked aluminum plate setup -->
+    <text x="465" y="18" text-anchor="middle" font-weight="700" fill="var(--foreground)">Worked plate (<tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">i</tspan> = 250 °C)</text>
+    <rect x="435" y="30" width="60" height="84" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <line x1="465" y1="26" x2="465" y2="120" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Both-face convection cooling arrows -->
+    <line x1="433" y1="72" x2="394" y2="72" stroke="var(--chart-2)" stroke-width="2.2" marker-end="url(#a-cool)"/>
+    <line x1="497" y1="72" x2="536" y2="72" stroke="var(--chart-2)" stroke-width="2.2" marker-end="url(#a-cool)"/>
+
+    <text x="364" y="64" text-anchor="middle" fill="var(--muted-foreground)">air 25 °C</text>
+    <text x="364" y="82" text-anchor="middle" fill="var(--muted-foreground)"><tspan font-style="italic">h</tspan> = 80</text>
+    <text x="568" y="64" text-anchor="middle" fill="var(--muted-foreground)">air 25 °C</text>
+    <text x="568" y="82" text-anchor="middle" fill="var(--muted-foreground)"><tspan font-style="italic">h</tspan> = 80</text>
+    <text x="465" y="138" text-anchor="middle" fill="var(--foreground)">2<tspan font-style="italic">L</tspan> = 12 mm (<tspan font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="75%">c</tspan> = <tspan font-style="italic">L</tspan> = 6 mm)</text>
+  </svg>
+
+  <h3>Worked example — aluminum plate cooled on both faces</h3>
+  <p class="sub">Plate 2<i>L</i> = 12 mm thick (<i>ρ</i> = 2700 kg/m<sup>3</sup>, <i>c</i> = 900 J/kg·K, <i>k</i> = 237 W/m·K), initially <i>T</i><sub>i</sub> = 250 °C, cooled in air at <i>T</i><sub>∞</sub> = 25 °C (<i>h</i> = 80 W/m<sup>2</sup>·K). Find <i>T</i> at <i>t</i> = 120 s.</p>
+
+  <div class="box done">
+    <div class="lbl">Step 1 — check Biot number first</div>
+    <math display="block" displaystyle="true"><mrow>
+      <msub><mi>L</mi><mtext>c</mtext></msub><mo>=</mo><mi>L</mi><mo>=</mo><mn>0.006</mn><mtext>&#xA0;m</mtext>
+      <mspace width="1.6em"/>
+      <mtext>Bi</mtext><mo>=</mo><mfrac><mrow><mi>h</mi><msub><mi>L</mi><mtext>c</mtext></msub></mrow><mi>k</mi></mfrac><mo>=</mo><mfrac><mrow><mn>80</mn><mo>(</mo><mn>0.006</mn><mo>)</mo></mrow><mn>237</mn></mfrac><mo>=</mo><mn>0.00203</mn><mo>&lt;</mo><mn>0.1</mn><mtext>&#xA0;✓</mtext>
+    </math>
+  </div>
+  <div class="box done">
+    <div class="lbl">Step 2 — time constant and temperature at <i>t</i> = 120 s</div>
+    <math display="block" displaystyle="true"><mrow>
+      <msub><mi>τ</mi><mtext>t</mtext></msub><mo>=</mo><mfrac><mrow><mi>ρ</mi><msub><mi>L</mi><mtext>c</mtext></msub><mi>c</mi></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2700</mn><mo>(</mo><mn>0.006</mn><mo>)</mo><mo>(</mo><mn>900</mn><mo>)</mo></mrow><mn>80</mn></mfrac><mo>=</mo><mn>182.25</mn><mtext>&#xA0;s</mtext>
+    </math>
+    <math display="block" displaystyle="true"><mrow>
+      <mi>T</mi><mo>(</mo><mn>120</mn><mo>)</mo><mo>=</mo><mn>25</mn><mo>+</mo><mo>(</mo><mn>250</mn><mo>−</mo><mn>25</mn><mo>)</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>120</mn><mo>/</mo><mn>182.25</mn></mrow></msup><mo>=</mo><mn>141.5</mn><mtext>&#xA0;°C</mtext>
+    </math>
+    <div class="q">Size check: 120 s is under one time constant (182 s), so the temperature drops roughly halfway from 250 °C toward 25 °C (141.5 °C). ✓</div>
+  </div>
+
+  <h3>Exam problem — HT sorular Ch 5 #4 (Unaided 2 / 2)</h3>
+  <p class="sub">Carbon steel balls (<i>ρ</i> = 7833 kg/m<sup>3</sup>, <i>k</i> = 54 W/m·K, <i>c</i><sub>p</sub> = 0.465 kJ/kg·°C, <i>α</i> = 1.474 × 10<sup>−6</sup> m<sup>2</sup>/s) 8 mm in diameter are annealed by heating them first to 900 °C in a furnace and then allowing them to cool slowly to 100 °C in ambient air at 35 °C. If the average heat transfer coefficient is 75 W/m<sup>2</sup>·K, determine <b>(a)</b> how long the annealing process will take, and <b>(b)</b> if 2500 balls are annealed per hour, the total rate of heat transfer from the balls to the ambient air.</p>
+
+  <svg viewBox="0 0 620 142">
+    <defs>
+      <marker id="a-exam" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+        <path d="M0,0L9,4.5L0,9z" fill="var(--destructive)"/>
+      </marker>
+    </defs>
+
+    <!-- Sphere setup on left -->
+    <text x="106" y="20" text-anchor="middle" font-weight="600" fill="var(--foreground)"><tspan font-style="italic">D</tspan> = 8 mm sphere</text>
+    <circle cx="106" cy="76" r="36" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.6"/>
+    <text x="106" y="72" text-anchor="middle" font-weight="600" fill="var(--foreground)">900 °C</text>
+    <text x="106" y="89" text-anchor="middle" fill="var(--muted-foreground)">→ 100 °C</text>
+
+    <!-- Cooling arrows into air -->
+    <line x1="68" y1="76" x2="40" y2="76" stroke="var(--destructive)" stroke-width="2" marker-end="url(#a-exam)"/>
+    <line x1="144" y1="76" x2="172" y2="76" stroke="var(--destructive)" stroke-width="2" marker-end="url(#a-exam)"/>
+    <line x1="106" y1="114" x2="106" y2="136" stroke="var(--destructive)" stroke-width="2" marker-end="url(#a-exam)"/>
+
+    <text x="178" y="71" font-weight="600" fill="var(--muted-foreground)">Air: 35 °C</text>
+    <text x="178" y="89" fill="var(--muted-foreground)"><tspan font-style="italic">h</tspan> = 75 W/m²·K</text>
+
+    <!-- Vertical divider + Givens/Targets -->
+    <line x1="268" y1="10" x2="268" y2="132" stroke="var(--border)" stroke-width="1"/>
+    <text x="284" y="24" font-weight="700" fill="var(--foreground)">Givens (2500 balls/h)</text>
+    <text x="284" y="45" fill="var(--foreground)">• <tspan font-style="italic">ρ</tspan> = 7833 kg/m³,  <tspan font-style="italic">k</tspan> = 54 W/m·K</text>
+    <text x="284" y="65" fill="var(--foreground)">• <tspan font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="75%">p</tspan> = 0.465 kJ/kg·°C</text>
+    <text x="284" y="85" fill="var(--foreground)">• <tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">i</tspan> = 900 °C → <tspan font-style="italic">T</tspan> = 100 °C,  <tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="75%">∞</tspan> = 35 °C</text>
+    <text x="284" y="105" fill="var(--foreground)">• <tspan font-style="italic">h</tspan> = 75 W/m²·K</text>
+    <text x="284" y="130" font-weight="700" fill="var(--destructive)">Find: Bi check,  <tspan font-style="italic">t</tspan> = ?,  <tspan font-style="italic">Q̇</tspan><tspan baseline-shift="sub" font-size="75%">tot</tspan> = ?</text>
+  </svg>
+
+  <div class="box you">
+    <div class="lbl">Your turn — cold exam check (Unaided 2 / 2)</div>
+    <div class="q">Check Bi first, then solve (a) annealing time <i>t</i> and (b) total heat transfer rate for 2500 balls/h.</div>
+    <math display="block" displaystyle="true"><mrow>
+      <mtext>Bi</mtext><mo>=</mo><mo>?</mo><mspace width="1.6em"/>
+      <mi>t</mi><mo>=</mo><mo>?</mo><mspace width="1.6em"/>
+      <msub><mover><mi>Q</mi><mo>˙</mo></mover><mtext>tot</mtext></msub><mo>=</mo><mo>?</mo>
+    </math>
+  </div>
+</div>
+<script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

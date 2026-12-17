@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px}
+  h2{font-size:19px;margin:0 0 4px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:14px;margin:0 0 12px;line-height:1.45}
+  .panel{background:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-top:12px}
+  .ptitle{font-size:15px;font-weight:700;margin:0 0 6px}
+  .panel.you{border:1.5px dashed var(--destructive)}
+  .panel.you .ptitle{color:var(--destructive)}
+  svg{width:100%;max-width:660px;height:auto;display:block;margin:2px auto}
+  svg text{font-family:var(--font-sans);font-size:13.5px}
+</style></head><body>
+<div class="wrap">
+  <h2>Concept 7 — Example visuals (15.5–15.7)</h2>
+  <p class="sub">Top views on a smooth horizontal plane. Gravity <i>W</i> and vertical support <i>N</i> point into/out of the page, so they create zero moment about <i>O</i>.</p>
+
+  <div class="panel">
+    <div class="ptitle">Worked example — two spheres on a light rigid rod</div>
+    <svg viewBox="0 0 560 228">
+      <defs>
+        <marker id="a-v1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/>
+        </marker>
+        <marker id="a-f1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/>
+        </marker>
+      </defs>
+
+      <!-- CCW + badge -->
+      <rect x="8" y="8" width="62" height="24" rx="6" fill="var(--card)" stroke="var(--border)"/>
+      <text x="39" y="24" text-anchor="middle" font-weight="600" fill="var(--foreground)">CCW +</text>
+
+      <!-- Circular path centered at O (188, 118), r = 82 -->
+      <circle cx="188" cy="118" r="82" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+      <!-- Light rigid rod connecting spheres at x = 106 and x = 270 -->
+      <line x1="106" y1="118" x2="270" y2="118" stroke="var(--foreground)" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Pin O -->
+      <circle cx="188" cy="118" r="5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="185" y="138" text-anchor="middle" font-style="italic" font-weight="700" fill="var(--foreground)">O</text>
+
+      <!-- Radius labels on both arms -->
+      <text x="145" y="136" text-anchor="middle" font-style="italic" fill="var(--muted-foreground)">r</text>
+      <text x="234" y="136" text-anchor="middle" fill="var(--muted-foreground)"><tspan font-style="italic">r</tspan> = 0.5 m</text>
+
+      <!-- CCW couple M_O over top of O (sweep=0 in screen coords => CCW) -->
+      <path d="M 207,107 A 22,22 0 0,0 169,107" fill="none" stroke="var(--chart-2)" stroke-width="2.4" marker-end="url(#a-f1)"/>
+      <text x="188" y="86" text-anchor="middle" font-weight="600" fill="var(--chart-2)"><tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">O</tspan> = 4<tspan font-style="italic">t</tspan></text>
+
+      <!-- Left sphere (106, 118) + downward tangent v1 (CCW) -->
+      <circle cx="106" cy="118" r="10.5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="106" y="100" text-anchor="middle" font-weight="600" fill="var(--foreground)">2 kg</text>
+      <line x1="106" y1="129" x2="106" y2="192" stroke="var(--chart-1)" stroke-width="2.6" marker-end="url(#a-v1)"/>
+      <text x="95" y="176" text-anchor="end" font-weight="600" fill="var(--chart-1)"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 2 m/s</text>
+
+      <!-- Right sphere (270, 118) + upward tangent v1 (CCW) -->
+      <circle cx="270" cy="118" r="10.5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="270" y="144" text-anchor="middle" font-weight="600" fill="var(--foreground)">2 kg</text>
+      <line x1="270" y1="107" x2="270" y2="44" stroke="var(--chart-1)" stroke-width="2.6" marker-end="url(#a-v1)"/>
+      <text x="281" y="64" text-anchor="start" font-weight="600" fill="var(--chart-1)"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 2 m/s</text>
+
+      <!-- Separator -->
+      <line x1="358" y1="12" x2="358" y2="214" stroke="var(--border)" stroke-width="1"/>
+
+      <!-- Givens & visual rule -->
+      <text x="372" y="30" font-weight="700" fill="var(--foreground)">Givens (top view)</text>
+      <text x="372" y="54" fill="var(--foreground)">• 2 spheres, each <tspan font-style="italic">m</tspan> = 2 kg</text>
+      <text x="372" y="76" fill="var(--foreground)">• Light rod arm <tspan font-style="italic">r</tspan> = 0.5 m</text>
+      <text x="372" y="98" fill="var(--chart-1)">• Start: <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 2 m/s (CCW)</text>
+      <text x="372" y="120" fill="var(--chart-2)">• Couple: <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">O</tspan> = (4<tspan font-style="italic">t</tspan>) N·m (CCW)</text>
+      <text x="372" y="142" fill="var(--foreground)">• Time: <tspan font-style="italic">t</tspan> = 0 → 3 s</text>
+      <text x="372" y="176" font-weight="600" fill="var(--foreground)">Both spheres spin CCW</text>
+      <text x="372" y="195" fill="var(--muted-foreground)">→ multiply <tspan font-style="italic">r·m·v</tspan> by 2.</text>
+    </svg>
+  </div>
+
+  <div class="panel you">
+    <div class="ptitle">Faded example — collar on a smooth circular track (your turn)</div>
+    <svg viewBox="0 0 560 228">
+      <defs>
+        <marker id="a-v2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0L10,5L0,10z" fill="var(--chart-1)"/>
+        </marker>
+        <marker id="a-f2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0L10,5L0,10z" fill="var(--chart-2)"/>
+        </marker>
+        <marker id="a-cw2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+          <path d="M0,0L10,5L0,10z" fill="var(--destructive)"/>
+        </marker>
+      </defs>
+
+      <!-- CCW + badge -->
+      <rect x="8" y="8" width="62" height="24" rx="6" fill="var(--card)" stroke="var(--border)"/>
+      <text x="39" y="24" text-anchor="middle" font-weight="600" fill="var(--foreground)">CCW +</text>
+
+      <!-- Smooth circular track walls around O (188, 118), r_mid = 82 -->
+      <circle cx="188" cy="118" r="86" fill="none" stroke="var(--foreground)" stroke-width="1.4"/>
+      <circle cx="188" cy="118" r="78" fill="none" stroke="var(--foreground)" stroke-width="1.4"/>
+
+      <!-- Dashed radius guide + right-angle tick -->
+      <line x1="188" y1="118" x2="260" y2="118" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <polyline points="252,118 252,110 260,110" fill="none" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+      <text x="230" y="136" text-anchor="middle" fill="var(--muted-foreground)"><tspan font-style="italic">r</tspan> = 0.6 m</text>
+
+      <!-- Center O -->
+      <circle cx="188" cy="118" r="4" fill="var(--foreground)"/>
+      <text x="183" y="138" text-anchor="middle" font-style="italic" font-weight="700" fill="var(--foreground)">O</text>
+
+      <!-- CW resisting couple M_drag around O (sweep=1 in screen coords => CW) -->
+      <path d="M 168,104 A 24,24 0 0,1 208,104" fill="none" stroke="var(--destructive)" stroke-width="2.4" marker-end="url(#a-cw2)"/>
+      <text x="188" y="83" text-anchor="middle" font-weight="600" fill="var(--destructive)"><tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">drag</tspan> (CW)</text>
+
+      <!-- Collar at (270, 118) -->
+      <rect x="260" y="106" width="20" height="24" rx="4" fill="var(--card)" stroke="var(--foreground)" stroke-width="2"/>
+      <text x="286" y="123" text-anchor="start" font-weight="600" fill="var(--foreground)">3 kg</text>
+
+      <!-- Initial speed v1 pointing UP (CCW) from top of collar -->
+      <line x1="270" y1="105" x2="270" y2="42" stroke="var(--chart-1)" stroke-width="2.6" marker-end="url(#a-v2)"/>
+      <text x="281" y="64" text-anchor="start" font-weight="600" fill="var(--chart-1)"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 1.5 m/s</text>
+
+      <!-- Pushing force F pointing UP (CCW) into bottom of collar -->
+      <line x1="270" y1="194" x2="270" y2="132" stroke="var(--chart-2)" stroke-width="2.6" marker-end="url(#a-f2)"/>
+      <text x="281" y="176" text-anchor="start" font-weight="600" fill="var(--chart-2)"><tspan font-style="italic">F</tspan> = 7.5 N</text>
+
+      <!-- Separator -->
+      <line x1="358" y1="12" x2="358" y2="214" stroke="var(--border)" stroke-width="1"/>
+
+      <!-- Givens & Find -->
+      <text x="372" y="30" font-weight="700" fill="var(--foreground)">Givens (top view)</text>
+      <text x="372" y="54" fill="var(--foreground)">• Collar mass <tspan font-style="italic">m</tspan> = 3 kg</text>
+      <text x="372" y="76" fill="var(--foreground)">• Track radius <tspan font-style="italic">r</tspan> = 0.6 m</text>
+      <text x="372" y="98" fill="var(--chart-1)">• Start: <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">1</tspan> = 1.5 m/s (CCW)</text>
+      <text x="372" y="120" fill="var(--chart-2)">• Push <tspan font-style="italic">F</tspan> = 7.5 N (CCW)</text>
+      <text x="372" y="142" fill="var(--destructive)">• Drag <tspan font-style="italic">M</tspan><tspan baseline-shift="sub" font-size="75%">drag</tspan> = 1.8 N·m (CW)</text>
+      <text x="372" y="164" fill="var(--foreground)">• Duration: <tspan font-style="italic">t</tspan> = 4 s</text>
+      <text x="372" y="196" font-weight="700" fill="var(--destructive)">Find: net impulse = ?,  <tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan> = ?</text>
+    </svg>
+  </div>
+</div>
+<script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

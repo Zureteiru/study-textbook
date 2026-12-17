@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Day 7 — study textbook</title><script>(function(){var d=false;try{var s=window.localStorage.getItem('zure_theme');if(s==='dark'||s==='light')d=s==='dark';else if(window.matchMedia)d=window.matchMedia('(prefers-color-scheme: dark)').matches;}catch(_){if(window.matchMedia)d=window.matchMedia('(prefers-color-scheme: dark)').matches;}document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body class="tb"><nav class="daynav"><a href="day-06.html">← Day 6</a><span class="mid"><a href="index.html">Contents</a> · <b>Day 7</b></span><div class="daynav-right"><span class="off">latest →</span><button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button></div></nav><main><header><h1>Day 7 <span class="muted">· Fri 2026-12-18</span></h1></header><section class="subj"><h2>Dynamics <span class="muted">· Hibbeler Ch 15</span></h2><p class="plan"><b>Plan:</b> Ch 15 mixed set + Ch 12–14 cold review (ProblemSet.pdf)</p><p class="muted">Nothing logged for this subject on this day.</p></section><section class="subj"><h2>Heat Transfer <span class="muted">· Incropera</span></h2><p class="plan"><b>Plan:</b> Ch 5.4–5.6: one-term solutions — wall, cylinder, sphere (sorular Ch 5)</p><p class="muted">Nothing logged for this subject on this day.</p></section></main>
+<script>
+(function(){
+var K='zure_theme',b=document.getElementById('theme-btn'),cur='light';
+function load(){try{var s=localStorage.getItem(K);if(s==='dark'||s==='light')return s;}catch(_){}
+return(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+function syncFrames(t){document.querySelectorAll('iframe.card').forEach(function(f){try{
+if(f.contentDocument&&f.contentDocument.documentElement)f.contentDocument.documentElement.setAttribute('data-theme',t);}catch(_){}});}
+function apply(t,p){cur=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',cur);
+if(b){b.textContent=cur==='dark'?'Light mode':'Dark mode';b.setAttribute('aria-pressed',cur==='dark'?'true':'false');}
+syncFrames(cur);if(p){try{localStorage.setItem(K,cur);}catch(_){}}}
+if(b)b.addEventListener('click',function(){apply(cur==='dark'?'light':'dark',true);});
+document.querySelectorAll('iframe.card').forEach(function(f){f.addEventListener('load',function(){syncFrames(cur);});});
+if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(ev){var s=null;try{s=localStorage.getItem(K);}catch(_){}
+if(s!=='dark'&&s!=='light')apply(ev.matches?'dark':'light',false);});}
+apply(load(),false);
+addEventListener('message',function(e){if(!e.data||!e.data.tbCardHeight)return;
+document.querySelectorAll('iframe.card').forEach(function(f){if(f.contentWindow===e.source)f.style.height=(e.data.tbCardHeight+4)+'px';});});
+})();
+</script></body></html>

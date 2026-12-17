@@ -1,0 +1,249 @@
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../style.css">
+<meta charset="utf-8">
+<style>
+  .wrap {
+    font-family: var(--font-sans);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    color: var(--foreground);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+    font-weight: 700;
+  }
+  .sub {
+    color: var(--muted-foreground);
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .cmp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .mini-card {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mini-card.good {
+    border: 1.5px solid var(--chart-2);
+  }
+  .mini-card.bad {
+    border: 1.5px solid var(--destructive);
+  }
+  .mini-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .mini-title.bad { color: var(--destructive); }
+  .mini-title.good { color: var(--chart-2); }
+  .mini-cap {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    line-height: 1.45;
+  }
+  svg.diag {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .lbl {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    fill: var(--muted-foreground);
+  }
+  .lbl-strong {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--foreground);
+  }
+  .lbl-v {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--chart-1);
+  }
+  .lbl-f {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--chart-2);
+  }
+  .lbl-bad {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--destructive);
+  }
+  .box {
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .done {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+  }
+  .you {
+    border: 1.5px dashed var(--destructive);
+  }
+  .box-lbl {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+  .you .box-lbl {
+    color: var(--destructive);
+  }
+  .q {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+  .math-eq {
+    font-size: 25px;
+    color: var(--foreground);
+  }
+  .you .math-eq {
+    font-size: 27px;
+    color: var(--destructive);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h2>Why projectile splitting fails on a ramp — Hibbeler 15–37 (teaching)</h2>
+    <p class="sub">Stage 1 is exact (<i>v</i><sub>2</sub> = 4.545 m/s). Compare what happens at the highest point in air vs. on a smooth 30° ramp.</p>
+  </div>
+
+  <div class="cmp-grid">
+    <!-- Left SVG: Free projectile -->
+    <div class="mini-card bad">
+      <div class="mini-title bad">Free projectile in air — NOT this problem</div>
+      <svg class="diag" viewBox="0 0 310 155" aria-label="Free projectile keeps horizontal velocity vx at peak">
+        <defs>
+          <marker id="arr-v-proj" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--chart-1)" />
+          </marker>
+          <marker id="arr-bad-proj" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--destructive)" />
+          </marker>
+        </defs>
+
+        <!-- Ground -->
+        <line x1="16" y1="134" x2="294" y2="134" stroke="var(--foreground)" stroke-width="1.5" />
+
+        <!-- Parabolic arc -->
+        <path d="M 38 130 Q 150 18 264 130" fill="none" stroke="var(--muted-foreground)" stroke-width="1.8" stroke-dasharray="5 4" />
+
+        <!-- Launch arrow -->
+        <line x1="38" y1="130" x2="72" y2="96" stroke="var(--chart-1)" stroke-width="2.5" marker-end="url(#arr-v-proj)" />
+        <text x="64" y="124" class="lbl-v"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+
+        <!-- Peak particle + horizontal velocity -->
+        <circle cx="151" cy="74" r="6" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2" />
+        <line x1="157" y1="74" x2="232" y2="74" stroke="var(--destructive)" stroke-width="2.5" marker-end="url(#arr-bad-proj)" />
+        <text x="151" y="42" text-anchor="middle" class="lbl-bad"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">x</tspan> = 3.94 m/s ≠ 0</text>
+        <text x="151" y="58" text-anchor="middle" class="lbl">(<tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">y</tspan> = 0 at peak)</text>
+
+        <!-- Height line -->
+        <line x1="151" y1="80" x2="151" y2="134" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3 3" />
+      </svg>
+      <div class="mini-cap">Only <i>y</i>-KE turns into <i>mgh</i>. Still moving sideways!</div>
+    </div>
+
+    <!-- Right SVG: Smooth 30 deg ramp -->
+    <div class="mini-card good">
+      <div class="mini-title good">Smooth 30° ramp — THIS problem</div>
+      <svg class="diag" viewBox="0 0 310 155" aria-label="Smooth 30 degree ramp stops both components so all KE turns into potential energy">
+        <defs>
+          <marker id="arr-f-ramp" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--chart-2)" />
+          </marker>
+          <marker id="arr-v-ramp" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--chart-1)" />
+          </marker>
+          <marker id="arr-m-ramp" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted-foreground)" />
+          </marker>
+        </defs>
+
+        <!-- Base & ramp -->
+        <line x1="16" y1="138" x2="294" y2="138" stroke="var(--foreground)" stroke-width="1.5" />
+        <line x1="64" y1="138" x2="202" y2="58" stroke="var(--foreground)" stroke-width="2.2" />
+
+        <!-- 30 deg angle arc -->
+        <path d="M 102 138 A 38 38 0 0 0 97 119" fill="none" stroke="var(--muted-foreground)" stroke-width="1.3" />
+        <text x="116" y="130" class="lbl-strong">30°</text>
+
+        <!-- Vertical height drop -->
+        <line x1="202" y1="58" x2="202" y2="138" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="3 3" />
+        <text x="210" y="104" class="lbl-strong"><tspan font-style="italic">h</tspan> = <tspan font-style="italic">s</tspan> sin 30°</text>
+
+        <!-- Distance s extension lines & dimension line (clear of N) -->
+        <line x1="64" y1="138" x2="36" y2="90" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="2 2" />
+        <line x1="202" y1="58" x2="174" y2="10" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="2 2" />
+        <line x1="40" y1="96" x2="178" y2="16" stroke="var(--muted-foreground)" stroke-width="1.1" marker-start="url(#arr-m-ramp)" marker-end="url(#arr-m-ramp)" />
+        <text x="102" y="48" text-anchor="middle" class="lbl-strong"><tspan font-style="italic">s</tspan></text>
+
+        <!-- Block on ramp + normal force N perpendicular to ramp -->
+        <g transform="translate(126,102) rotate(-30)">
+          <rect x="-12" y="-12" width="24" height="12" rx="2" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.8" />
+          <line x1="0" y1="-13" x2="0" y2="-36" stroke="var(--chart-2)" stroke-width="2.4" marker-end="url(#arr-f-ramp)" />
+        </g>
+        <text x="122" y="70" class="lbl-f"><tspan font-style="italic">N</tspan> ⊥ path</text>
+
+        <!-- Top stop point -->
+        <circle cx="202" cy="58" r="5" fill="var(--chart-1)" stroke="var(--foreground)" stroke-width="1.5" />
+        <text x="212" y="46" class="lbl-v"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">3</tspan> = 0 (stop)</text>
+      </svg>
+      <div class="mini-cap"><i>N</i> does zero work, so ALL ½ <i>m v</i><sub>2</sub>² turns into <i>mgh</i>.</div>
+    </div>
+  </div>
+
+  <!-- Done step box -->
+  <div class="box done">
+    <div class="box-lbl">Conservation of energy (smooth ramp) — <i>N</i> does zero work</div>
+    <div class="q">Set kinetic energy at the bottom equal to gravitational potential energy at rest on the ramp (mass <i>m</i> cancels):</div>
+    <div class="math-eq">
+      <math display="block" displaystyle="true">
+        <mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mn>2</mn><mn>2</mn></msubsup>
+        <mo>=</mo>
+        <mi>m</mi><mi>g</mi><mi>h</mi>
+        <mspace width="1.2em"/>
+        <mo>(</mo><mi>h</mi><mo>=</mo><mi>s</mi><mi>sin</mi><mn>30</mn><mo>°</mo><mo>)</mo>
+      </math>
+    </div>
+  </div>
+
+  <!-- Your turn box -->
+  <div class="box you">
+    <div class="box-lbl">Your turn (teaching — finish 15–37)</div>
+    <div class="q">Use <i>v</i><sub>2</sub> = 4.545 m/s and <i>g</i> = 9.81 m/s² to find <i>h</i>, then solve for <i>s</i> along the 30° ramp.</div>
+    <div class="math-eq">
+      <math display="block" displaystyle="true">
+        <mi>s</mi><mo>=</mo><mo>?</mo>
+      </math>
+    </div>
+  </div>
+</div>
+<script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body>
+</html>
