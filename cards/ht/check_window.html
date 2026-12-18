@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8">
+<style>
+  .wrap{font-family:var(--font-sans);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  h2{font-size:20px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted-foreground);font-size:15px;margin:0 0 10px;line-height:1.5}
+  svg{width:100%;max-width:560px;height:auto;display:block;margin:6px auto}
+  svg text{font-family:var(--font-sans);font-size:14px}
+  .box{border-radius:var(--radius);padding:12px 18px;margin-top:10px}
+  .done{background:var(--secondary)}
+  .you{border:1.5px dashed var(--destructive)}
+  .lbl{font-size:14px;font-weight:600}
+  .you .lbl{color:var(--destructive)}
+  .q{font-size:15.5px;margin-top:6px;line-height:1.55}
+  math{font-size:23px;margin-top:6px}
+  .you math{color:var(--destructive)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+  th{font-size:12px;text-transform:uppercase;color:var(--muted-foreground)}
+</style></head><body>
+<div class="wrap">
+  <h2>Day 7 HT Check — double-pane window (no hints)</h2>
+  <p class="sub">A window has two glass panes (each 4 mm thick, k = 1.4 W/m·K) with a 10 mm layer of still air between them (k = 0.025 W/m·K; treat it as pure conduction). Room air is 20 °C with h = 10 W/m²K. Outside air is −10 °C with h = 40 W/m²K. Steady, 1-D.</p>
+  <svg viewBox="0 0 560 185">
+    <rect x="0" y="20" width="150" height="130" fill="var(--chart-4)" opacity=".18"/>
+    <rect x="410" y="20" width="150" height="130" fill="var(--chart-2)" opacity=".18"/>
+    <rect x="150" y="20" width="40" height="130" fill="var(--chart-2)" opacity=".55" stroke="var(--foreground)"/>
+    <rect x="190" y="20" width="180" height="130" fill="var(--secondary)" stroke="var(--foreground)" stroke-dasharray="4 4"/>
+    <rect x="370" y="20" width="40" height="130" fill="var(--chart-2)" opacity=".55" stroke="var(--foreground)"/>
+    <g fill="var(--foreground)" text-anchor="middle">
+      <text x="75" y="80">room air</text><text x="75" y="100">20 °C, h = 10</text>
+      <text x="485" y="80">outside air</text><text x="485" y="100">−10 °C, h = 40</text>
+      <text x="170" y="14">glass</text><text x="280" y="90">air gap 10 mm</text><text x="390" y="14">glass</text>
+      <text x="150" y="172">T<tspan baseline-shift="sub" font-size="75%">s,i</tspan></text></g>
+  </svg>
+  <div class="box done">
+    <div class="lbl">Formula sheet (free)</div>
+    <table><tr><th>Layer</th><th>R″ (m²·K/W)</th><th>Incropera</th></tr>
+      <tr><td>Conduction</td><td><i>L</i> / <i>k</i></td><td>Eq. 3.6, p. 114</td></tr>
+      <tr><td>Convection</td><td>1 / <i>h</i></td><td>Eq. 3.9, p. 115</td></tr></table>
+    <math display="block" displaystyle="true"><mrow><msup><mi>q</mi><mo>″</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mrow><mo>∞</mo><mo>,</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mo>∞</mo><mo>,</mo><mn>2</mn></mrow></msub></mrow><mrow><mo>∑</mo><msup><mi>R</mi><mo>″</mo></msup></mrow></mfrac><mspace width="1.5em"/><mi>Δ</mi><msub><mi>T</mi><mtext>layer</mtext></msub><mo>=</mo><msup><mi>q</mi><mo>″</mo></msup><mo>·</mo><msubsup><mi>R</mi><mtext>layer</mtext><mo>″</mo></msubsup></mrow></math>
+  </div>
+  <div class="box you">
+    <div class="lbl">Your turn</div>
+    <div class="q">Find R″<sub>tot</sub>, q″, and the inner glass surface temperature T<sub>s,i</sub> (the face on the room side).</div>
+    <math display="block" displaystyle="true"><mrow><msubsup><mi>R</mi><mtext>tot</mtext><mo>″</mo></msubsup><mo>=</mo><mo>?</mo><mspace width="1.5em"/><msup><mi>q</mi><mo>″</mo></msup><mo>=</mo><mo>?</mo><mspace width="1.5em"/><msub><mi>T</mi><mrow><mi>s</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mo>?</mo></mrow></math>
+  </div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>
