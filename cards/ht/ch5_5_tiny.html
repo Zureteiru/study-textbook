@@ -1,0 +1,42 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px} h3{font-size:16px;margin:14px 0 4px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)} .note{border-left:4px solid var(--warning)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:22px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px} td{padding:6px 8px;border-bottom:1px solid var(--border)} .mut{color:var(--muted-foreground)}
+</style></head><body><div class="wrap">
+<h2>HT Ch 5.5 · Which transient method? — tiny example (one idea)</h2>
+<div class="box"><h3>Formula sheet (Incropera, free in the exam)</h3>
+<table>
+<tr><td><math display="block" displaystyle="true"><mrow><mi>Bi</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>L</mi></mrow><mi>k</mi></mfrac></mrow></math></td><td class="mut">plane wall: L = <b>half</b>-thickness (Eq 5.40, p.299)</td></tr>
+<tr><td><math display="block" displaystyle="true"><mrow><mi>Fo</mi><mo>=</mo><mfrac><mrow><mi>α</mi><mi>t</mi></mrow><msup><mi>L</mi><mn>2</mn></msup></mfrac></mrow></math></td><td class="mut">dimensionless time (Eq 5.36, p.299)</td></tr>
+<tr><td><math display="block" displaystyle="true"><mrow><mi>Bi</mi><mo>&lt;</mo><mn>0.1</mn><mspace width="0.6em"/><mo>⇒</mo><mtext> lumped</mtext></mrow></math></td><td class="mut">what you did on Day 6 (Eq 5.10, p.284–285)</td></tr>
+<tr><td><math display="block" displaystyle="true"><mrow><mi>Fo</mi><mo>&gt;</mo><mn>0.2</mn><mspace width="0.6em"/><mo>⇒</mo><mtext> one-term OK</mtext></mrow></math></td><td class="mut">Section 5.5.2, p.300; coefficients in Table 5.1, p.301</td></tr>
+</table></div>
+<div class="box">
+<svg viewBox="0 0 520 170" width="100%" style="max-width:520px;display:block;margin:0 auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="var(--foreground)"/></marker></defs>
+<rect x="10" y="60" width="110" height="46" rx="8" fill="var(--secondary)" stroke="var(--foreground)"/><text x="65" y="88" font-size="15" text-anchor="middle" fill="var(--foreground)">Find Bi</text>
+<line x1="120" y1="83" x2="180" y2="83" stroke="var(--foreground)" marker-end="url(#ar)"/>
+<rect x="182" y="60" width="110" height="46" rx="8" fill="var(--secondary)" stroke="var(--foreground)"/><text x="237" y="88" font-size="15" text-anchor="middle" fill="var(--foreground)">Bi &lt; 0.1 ?</text>
+<line x1="237" y1="60" x2="237" y2="22" stroke="var(--success)" marker-end="url(#ar)"/><text x="245" y="40" font-size="13" fill="var(--success)">yes</text>
+<text x="237" y="14" font-size="15" text-anchor="middle" fill="var(--success)">lumped (Ch 5.1–5.3)</text>
+<line x1="292" y1="83" x2="352" y2="83" stroke="var(--foreground)" marker-end="url(#ar)"/><text x="310" y="76" font-size="13" fill="var(--destructive)">no</text>
+<rect x="354" y="60" width="110" height="46" rx="8" fill="var(--secondary)" stroke="var(--foreground)"/><text x="409" y="88" font-size="15" text-anchor="middle" fill="var(--foreground)">Fo &gt; 0.2 ?</text>
+<line x1="409" y1="106" x2="409" y2="140" stroke="var(--success)" marker-end="url(#ar)"/><text x="417" y="126" font-size="13" fill="var(--success)">yes</text>
+<text x="409" y="160" font-size="15" text-anchor="middle" fill="var(--success)">one-term (Table 5.1)</text>
+<text x="470" y="76" font-size="13" fill="var(--destructive)">no →</text><text x="470" y="96" font-size="12" fill="var(--muted-foreground)">later topic</text>
+</svg>
+<h3>Worked tiny example</h3>
+<p>A steel plate is 40 mm thick (so <b>L = 0.02 m</b>, half of it). k = 40 W/m·K, α = 1×10⁻⁵ m²/s. It is cooled on both sides with h = 500 W/m²·K. Which method works at t = 60 s?</p>
+<math display="block" displaystyle="true"><mrow><mi>Bi</mi><mo>=</mo><mfrac><mrow><mn>500</mn><mo>(</mo><mn>0.02</mn><mo>)</mo></mrow><mn>40</mn></mfrac><mo>=</mo><mn>0.25</mn><mo>&gt;</mo><mn>0.1</mn><mspace width="1em"/><mtext>→ not lumped</mtext></mrow></math>
+<math display="block" displaystyle="true"><mrow><mi>Fo</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mo>(</mo><mn>60</mn><mo>)</mo></mrow><msup><mn>0.02</mn><mn>2</mn></msup></mfrac><mo>=</mo><mn>1.5</mn><mo>&gt;</mo><mn>0.2</mn><mspace width="1em"/><mtext mathcolor="var(--success)">→ one-term works</mtext></mrow></math>
+<h3>Why this check?</h3>
+<p>Bi large = the inside of the plate is <b>not</b> at one temperature (centre hotter than surface), so lumped is wrong. Then the one-term formula is a shortcut that is only accurate after a short start-up time (Fo &gt; 0.2).</p></div>
+<div class="box note"><h3>Margin notes (write these in your Incropera)</h3>
+<p>1. p.299, next to Eq 5.40: "Wall: L = HALF thickness."</p>
+<p>2. p.300, next to 5.5.2: "Check Fo &gt; 0.2 before Table 5.1."</p></div>
+<div class="box you"><h3>Your turn (one idea, no timer)</h3>
+<p>Same plate (L = 0.02 m, k = 40, α = 1×10⁻⁵), but h = <b>1000</b> W/m²·K and t = <b>10 s</b>. Find Bi and Fo, and say which method works.</p></div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px} h3{font-size:16px;margin:14px 0 4px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)} .note{border-left:4px solid var(--warning)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:22px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px} td{padding:6px 8px;border-bottom:1px solid var(--border)} .mut{color:var(--muted-foreground)}
+</style></head><body><div class="wrap">
+<h2>HT Ch 5.5 · One-term solution — standard worked example</h2>
+<div class="box"><h3>Formula sheet (Incropera)</h3>
+<table>
+<tr><td><math display="block" displaystyle="true"><mrow><msubsup><mi>θ</mi><mi>o</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>o</mi></msub><mo>−</mo><msub><mi>T</mi><mi>∞</mi></msub></mrow><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><msub><mi>T</mi><mi>∞</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>C</mi><mn>1</mn></msub><mi>exp</mi><mo>(</mo><mo>−</mo><msubsup><mi>ζ</mi><mn>1</mn><mn>2</mn></msubsup><mi>Fo</mi><mo>)</mo></mrow></math></td><td class="mut">midplane (x = 0), Eq 5.44, p.300</td></tr>
+<tr><td><math display="block" displaystyle="true"><mrow><msup><mi>θ</mi><mo>*</mo></msup><mo>=</mo><msubsup><mi>θ</mi><mi>o</mi><mo>*</mo></msubsup><mi>cos</mi><mo>(</mo><msub><mi>ζ</mi><mn>1</mn></msub><msup><mi>x</mi><mo>*</mo></msup><mo>)</mo><mo>,</mo><mspace width="0.6em"/><msup><mi>x</mi><mo>*</mo></msup><mo>=</mo><mi>x</mi><mo>/</mo><mi>L</mi></mrow></math></td><td class="mut">any depth x, Eq 5.43b, p.300</td></tr>
+<tr><td>ζ<sub>1</sub>, C<sub>1</sub> from <b>Table 5.1, p.301</b> (Plane Wall columns) at your Bi</td><td class="mut">interpolate between rows if needed</td></tr>
+</table></div>
+<div class="box">
+<svg viewBox="0 0 460 220" width="100%" style="max-width:460px;display:block;margin:0 auto">
+<rect x="150" y="30" width="160" height="160" fill="var(--secondary)" stroke="var(--foreground)"/>
+<line x1="230" y1="25" x2="230" y2="200" stroke="var(--muted-foreground)" stroke-dasharray="4 4"/><text x="222" y="214" font-size="13" fill="var(--muted-foreground)">x = 0</text>
+<text x="40" y="110" font-size="14" fill="var(--chart-2)">T∞, h</text><text x="360" y="110" font-size="14" fill="var(--chart-2)">T∞, h</text>
+<path d="M150,140 Q230,40 310,140" fill="none" stroke="var(--destructive)" stroke-width="2.5"/>
+<circle cx="230" cy="90" r="5" fill="var(--destructive)"/><text x="238" y="84" font-size="14" fill="var(--destructive)">T<tspan baseline-shift="sub" font-size="10">o</tspan> (hottest, midplane)</text>
+<circle cx="310" cy="140" r="5" fill="var(--warning)"/><text x="316" y="160" font-size="14" fill="var(--warning)">T<tspan baseline-shift="sub" font-size="10">s</tspan> (x = L)</text>
+<line x1="230" y1="195" x2="310" y2="195" stroke="var(--foreground)"/><text x="262" y="190" font-size="13" fill="var(--foreground)">L</text>
+<text x="156" y="48" font-size="12" fill="var(--muted-foreground)">plate cooling: T(x) at time t</text>
+</svg>
+<h3>Problem</h3>
+<p>The same steel plate: 2L = 40 mm (L = 0.02 m), k = 40 W/m·K, α = 1×10⁻⁵ m²/s, starts at T<sub>i</sub> = 300 °C. It is cooled in oil at T<sub>∞</sub> = 30 °C with h = 500 W/m²·K. Find the <b>midplane temperature</b> after 60 s.</p>
+<h3>Step 1 · Method check (your rung 1)</h3>
+<p>Bi = 0.25 &gt; 0.1 → not lumped. Fo = 1.5 &gt; 0.2 → one-term.</p>
+<h3>Step 2 · Table 5.1 at Bi = 0.25 (Plane Wall)</h3>
+<math display="block" displaystyle="true"><mrow><msub><mi>ζ</mi><mn>1</mn></msub><mo>=</mo><mn>0.4801</mn><mtext> rad</mtext><mspace width="2em"/><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mn>1.0382</mn></mrow></math>
+<h3>Step 3 · Midplane</h3>
+<math display="block" displaystyle="true"><mrow><msubsup><mi>θ</mi><mi>o</mi><mo>*</mo></msubsup><mo>=</mo><mn>1.0382</mn><mi>exp</mi><mo>(</mo><mo>−</mo><msup><mn>0.4801</mn><mn>2</mn></msup><mo>×</mo><mn>1.5</mn><mo>)</mo><mo>=</mo><mn>0.7347</mn></mrow></math>
+<math display="block" displaystyle="true"><mrow><msub><mi>T</mi><mi>o</mi></msub><mo>=</mo><msub><mi>T</mi><mi>∞</mi></msub><mo>+</mo><msubsup><mi>θ</mi><mi>o</mi><mo>*</mo></msubsup><mo>(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><msub><mi>T</mi><mi>∞</mi></msub><mo>)</mo><mo>=</mo><mn>30</mn><mo>+</mo><mn>0.7347</mn><mo>(</mo><mn>270</mn><mo>)</mo><mo>=</mo><mn mathcolor="var(--success)">228.4</mn><mtext mathcolor="var(--success)"> °C</mtext></mrow></math>
+<h3>Why this equation?</h3>
+<p>• θ* is a <b>fraction</b>: 1 = still at T<sub>i</sub>, 0 = reached T<sub>∞</sub>. 0.73 means 73 % of the starting difference is left.</p>
+<p>• The exp(−ζ₁²Fo) part is the decay in time. C₁ and ζ₁ only depend on Bi, so the table gives them.</p>
+<p>• Sanity check: T<sub>o</sub> must be between T<sub>∞</sub> and T<sub>i</sub> (30 &lt; 228 &lt; 300 ✓).</p></div>
+<div class="box note"><h3>Margin note</h3>
+<p>3. Table 5.1, p.301: "Bi here = hL/k with L = half-thickness (wall) or r<sub>o</sub> (cylinder, sphere), NOT V/A."</p></div>
+<div class="box you"><h3>Faded · your turn (no timer)</h3>
+<p>Same plate, same moment (t = 60 s). Find the <b>surface</b> temperature T<sub>s</sub>.</p>
+<p><b>Done for you:</b> θ<sub>o</sub>* = 0.7347, ζ<sub>1</sub> = 0.4801 rad.</p>
+<p><b>You:</b> what is x* at the surface? Use Eq 5.43b, then turn θ* back into T<sub>s</sub>. Send T<sub>s</sub> with your key lines.</p></div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>
