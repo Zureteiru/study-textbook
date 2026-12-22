@@ -1,0 +1,29 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:24px;margin:6px 0;color:var(--destructive)}
+.givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-size:14px}
+</style></head><body><div class="wrap">
+<h2>Warm start — crate and winch (15 min, no hints)</h2>
+<div class="box">
+<svg viewBox="0 0 420 150" width="100%" style="max-width:420px;display:block;margin:4px auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<line x1="20" y1="120" x2="400" y2="120" stroke="var(--foreground)" stroke-width="2"/>
+<g stroke="var(--muted-foreground)">
+<line x1="40" y1="120" x2="30" y2="132"/><line x1="80" y1="120" x2="70" y2="132"/><line x1="120" y1="120" x2="110" y2="132"/><line x1="160" y1="120" x2="150" y2="132"/><line x1="200" y1="120" x2="190" y2="132"/><line x1="240" y1="120" x2="230" y2="132"/><line x1="280" y1="120" x2="270" y2="132"/></g>
+<rect x="90" y="60" width="80" height="60" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="2"/>
+<text x="112" y="96" font-size="15" fill="var(--foreground)">40 kg</text>
+<line x1="170" y1="90" x2="330" y2="90" stroke="var(--foreground)" stroke-width="1.5"/>
+<rect x="330" y="65" width="50" height="55" rx="6" fill="var(--muted)" stroke="var(--foreground)"/>
+<text x="336" y="97" font-size="13" fill="var(--foreground)">winch</text>
+<line x1="185" y1="72" x2="250" y2="72" stroke="var(--destructive)" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="190" y="64" font-size="15" fill="var(--destructive)">F = (60t) N</text>
+</svg>
+<p>A winch pulls a 40-kg crate across a horizontal floor with a cable force F = (60t) N, where t is in seconds. The crate starts from rest at t = 0. μ<sub>s</sub> = 0.50, μ<sub>k</sub> = 0.40. Determine the speed of the crate at t = 5 s.</p>
+<div class="givens"><span class="g">m = 40 kg</span><span class="g">F = (60t) N</span><span class="g">μ<sub>s</sub> = 0.50</span><span class="g">μ<sub>k</sub> = 0.40</span><span class="g">v<sub>0</sub> = 0</span><span class="g">g = 9.81 m/s²</span></div></div>
+<div class="box you"><p><b>Send the key lines:</b> your main equation(s), the values you calculate on the way, and the final speed with its unit.</p>
+<math display="block" displaystyle="true"><mrow><msub><mi>v</mi><mn>5</mn></msub><mo>=</mo><mo>?</mo></mrow></math></div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

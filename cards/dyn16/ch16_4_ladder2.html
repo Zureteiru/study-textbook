@@ -1,0 +1,60 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:24px;margin:6px 0;color:var(--destructive)}
+.givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-size:14px}
+
+h3{font-size:16px;margin:14px 0 4px} .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center} .row>div{flex:1 1 260px}
+.eq{font-size:20px;margin:8px 0;line-height:1.5} .why{border-left:3px solid var(--info);padding-left:12px;margin-top:10px} i{font-family:inherit}
+</style></head><body><div class="wrap">
+<h2>Sliding ladder, step 2: acceleration</h2>
+<div class="box"><div class="row"><div><svg viewBox="0 0 330 260" width="100%" style="max-width:330px;display:block;margin:0 auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<path d="M60,20 V210 H310" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+<line x1="60" y1="42.0" x2="186" y2="210" stroke="var(--chart-1)" stroke-width="6" stroke-linecap="round"/>
+<path d="M148,210 A38,38 0 0 1 163.2,179.6" fill="none" stroke="var(--foreground)"/>
+<text x="132" y="203" font-size="15" fill="var(--foreground)">θ</text>
+<text x="133" y="116" font-size="15" fill="var(--foreground)">L = 5 m</text>
+<text x="192" y="203" font-size="15" fill="var(--foreground)">A</text>
+<text x="70" y="36" font-size="15" fill="var(--foreground)">B</text>
+<line x1="208" y1="196" x2="248" y2="196" stroke="var(--destructive)" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="200" y="184" font-size="14" fill="var(--destructive)">2 m/s</text>
+<line x1="60" y1="228" x2="186" y2="228" stroke="var(--muted-foreground)" marker-end="url(#ar)"/><text x="123" y="246" font-size="15" fill="var(--foreground)">x</text>
+<line x1="42" y1="210" x2="42" y2="42.0" stroke="var(--muted-foreground)" marker-end="url(#ar)"/><text x="24" y="126" font-size="15" fill="var(--foreground)">y</text>
+</svg></div><div>
+<p>Same ladder: L = 5 m, cos θ = 0.6, sin θ = 0.8. The foot moves right at a <b>constant</b> 2 m/s.</p>
+<p>From step 1: ω = −0.5 rad/s.</p>
+<p><b>Find</b> the angular acceleration α and the acceleration of the top B.</p></div></div>
+<h3>1. Start from the velocity equations</h3>
+<div class="eq">v<sub>A</sub> = −L sin θ · ω &nbsp;&nbsp;&nbsp; v<sub>B</sub> = L cos θ · ω</div>
+<h3>2. Differentiate again (product rule)</h3>
+<p>θ and ω both change with time, so each equation gives <b>two</b> terms: differentiate the first factor, then the second.</p>
+<div class="eq">a<sub>A</sub> = −L cos θ · <b style="color:var(--info)">ω²</b> − L sin θ · <b style="color:var(--destructive)">α</b></div>
+<div class="eq">a<sub>B</sub> = −L sin θ · <b style="color:var(--info)">ω²</b> + L cos θ · <b style="color:var(--destructive)">α</b></div>
+<h3>3. Use what you know about A</h3>
+<p>Constant speed in a straight line means a<sub>A</sub> = 0.</p>
+<div class="eq">0 = −5(0.6)(−0.5)² − 5(0.8)α &nbsp;→&nbsp; <b>α = −0.1875 rad/s²</b></div>
+<h3>4. Then get the top</h3>
+<div class="eq">a<sub>B</sub> = −5(0.8)(0.25) + 5(0.6)(−0.1875)<br>a<sub>B</sub> = −1 − 0.5625 = −1.5625 &nbsp;→&nbsp; <b>1.56 m/s² down</b></div>
+<div class="why"><p><b>Why two terms?</b> The ω² term exists because the angle is changing now. The α term exists because the rotation speed is changing. Dropping the ω² term is the classic mistake.</p></div>
+</div>
+<div class="box you"><h2>Your turn (no timer)</h2><div class="row"><div><svg viewBox="0 0 330 260" width="100%" style="max-width:330px;display:block;margin:0 auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<path d="M60,20 V210 H310" fill="none" stroke="var(--foreground)" stroke-width="2"/>
+<line x1="60" y1="114.7" x2="225" y2="210" stroke="var(--chart-1)" stroke-width="6" stroke-linecap="round"/>
+<path d="M187,210 A38,38 0 0 1 192.1,191.0" fill="none" stroke="var(--foreground)"/>
+<text x="171" y="203" font-size="15" fill="var(--foreground)">θ</text>
+<text x="152" y="152" font-size="15" fill="var(--foreground)">L = 4 m</text>
+<text x="231" y="203" font-size="15" fill="var(--foreground)">A</text>
+<text x="70" y="109" font-size="15" fill="var(--foreground)">B</text>
+<line x1="247" y1="196" x2="287" y2="196" stroke="var(--destructive)" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="239" y="184" font-size="14" fill="var(--destructive)">1 m/s</text>
+<line x1="60" y1="228" x2="225" y2="228" stroke="var(--muted-foreground)" marker-end="url(#ar)"/><text x="142" y="246" font-size="15" fill="var(--foreground)">x</text>
+<line x1="42" y1="210" x2="42" y2="114.7" stroke="var(--muted-foreground)" marker-end="url(#ar)"/><text x="24" y="162" font-size="15" fill="var(--foreground)">y</text>
+</svg></div><div>
+<p>Your ladder: L = 4 m, θ = 30°, ω = −0.5 rad/s. The foot moves right at a constant 1 m/s.</p>
+<p><b>Find</b> α with its sign, and the acceleration of B with its direction.</p></div></div></div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

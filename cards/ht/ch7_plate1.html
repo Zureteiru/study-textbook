@@ -1,0 +1,51 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:24px;margin:6px 0;color:var(--destructive)}
+.givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-size:14px}
+
+h3{font-size:16px;margin:14px 0 4px} .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center} .row>div{flex:1 1 260px}
+.eq{font-size:20px;margin:8px 0;line-height:1.5} .why{border-left:3px solid var(--info);padding-left:12px;margin-top:10px} i{font-family:inherit}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}.pg{color:var(--muted-foreground);font-size:13px}</style></head><body><div class="wrap">
+<h2>Flow over a flat plate, step 1: laminar</h2>
+<div class="box"><h3 style="margin-top:0">The goal: find h</h3>
+<p>Until now the problem gave you h. In Ch 6–8 you calculate it. Near the plate, the fluid sticks to the surface and slows down. This thin slow region is the <b>boundary layer</b>, and it controls the heat transfer.</p>
+<table><tr><th>Number</th><th>What it tells you</th></tr>
+<tr><td><b>Re = u<sub>∞</sub>L / ν</b></td><td>Fast flow or thick fluid? Below 5 × 10⁵ the plate flow is laminar (smooth). Above it, the flow turns turbulent (mixed). <span class="pg">Eq 6.24, p.390</span></td></tr>
+<tr><td><b>Pr</b></td><td>A fluid property. Read it from the table.</td></tr>
+<tr><td><b>Nu = hL / k</b></td><td>The "answer" number. Once you have Nu, you have h. Here k is the <b>fluid's</b> k.</td></tr></table></div>
+<div class="box"><h3 style="margin-top:0">Worked example</h3><svg viewBox="0 0 520 175" width="100%" style="max-width:520px;display:block;margin:0 auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<rect x="130" y="125" width="350" height="12" fill="var(--secondary)" stroke="var(--foreground)"/>
+<path d="M130,125 Q190,72 480,58" fill="none" stroke="var(--destructive)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="330" y="54" font-size="14" fill="var(--destructive)">boundary layer edge</text>
+<g stroke="var(--info)" stroke-width="2"><line x1="30" y1="50" x2="105" y2="50" marker-end="url(#ar)"/><line x1="30" y1="80" x2="105" y2="80" marker-end="url(#ar)"/><line x1="30" y1="110" x2="105" y2="110" marker-end="url(#ar)"/></g>
+<text x="30" y="34" font-size="14" fill="var(--info)">17 °C, 4 m/s</text>
+<text x="250" y="114" font-size="14" fill="var(--foreground)">surface 37 °C</text>
+<line x1="130" y1="152" x2="480" y2="152" stroke="var(--muted-foreground)" marker-end="url(#ar)"/><text x="280" y="170" font-size="14" fill="var(--foreground)">L = 0.5 m</text></svg>
+<p>Air at 17 °C flows at 4 m/s over a plate at 37 °C. L = 0.5 m, width 1 m. Find the heat transfer from the top side.</p>
+<h3>1. Film temperature, then properties</h3>
+<div class="eq">T<sub>f</sub> = (T<sub>s</sub> + T<sub>∞</sub>)/2 = 27 °C = 300 K</div>
+<p>Air, Table A.4 at 300 K: ν = 15.89 × 10⁻⁶ m²/s, k = 0.0263 W/m·K, Pr = 0.707. <span class="pg">T<sub>f</sub>: Eq 7.2, p.436</span></p>
+<h3>2. Reynolds number: laminar or not?</h3>
+<div class="eq">Re = 4(0.5) / 15.89×10⁻⁶ = 1.259 × 10⁵ &lt; 5 × 10⁵ → <b>laminar</b></div>
+<h3>3. Average Nu, laminar plate <span class="pg">(Eq 7.30, p.442)</span></h3>
+<div class="eq">Nu = 0.664 Re<sup>1/2</sup> Pr<sup>1/3</sup> = 0.664(354.8)(0.891) = 209.9</div>
+<h3>4. Get h, then q</h3>
+<div class="eq">h = Nu·k/L = 209.9(0.0263)/0.5 = <b>11.04 W/m²·K</b><br>q = hA(T<sub>s</sub> − T<sub>∞</sub>) = 11.04(0.5 × 1)(20) = <b>110 W</b></div>
+<div class="why"><p><b>Why this equation?</b> The flow is laminar over the whole plate, the surface temperature is constant, and we want the total q. So we need the <b>average</b> h. For h at one point x, use 0.332 and x in place of 0.664 and L (Eq 7.23, p.441).</p></div></div>
+<div class="box you"><h2>Your turn (no timer, open book)</h2><svg viewBox="0 0 520 175" width="100%" style="max-width:520px;display:block;margin:0 auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<rect x="130" y="125" width="350" height="12" fill="var(--secondary)" stroke="var(--foreground)"/>
+<path d="M130,125 Q190,72 480,58" fill="none" stroke="var(--destructive)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="330" y="54" font-size="14" fill="var(--destructive)">boundary layer edge</text>
+<g stroke="var(--info)" stroke-width="2"><line x1="30" y1="50" x2="105" y2="50" marker-end="url(#ar)"/><line x1="30" y1="80" x2="105" y2="80" marker-end="url(#ar)"/><line x1="30" y1="110" x2="105" y2="110" marker-end="url(#ar)"/></g>
+<text x="30" y="34" font-size="14" fill="var(--info)">27 °C, 3 m/s</text>
+<text x="250" y="114" font-size="14" fill="var(--foreground)">surface 127 °C</text>
+<line x1="130" y1="152" x2="480" y2="152" stroke="var(--muted-foreground)" marker-end="url(#ar)"/><text x="280" y="170" font-size="14" fill="var(--foreground)">L = 0.4 m</text></svg>
+<p>Air at 27 °C flows at 3 m/s over the top of a plate at 127 °C. L = 0.4 m, width 1 m.</p>
+<p><b>Find</b> T<sub>f</sub>, Re, Nu, h and q. Take the properties from Table A.4.</p></div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

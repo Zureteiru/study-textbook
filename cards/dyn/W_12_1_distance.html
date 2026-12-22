@@ -1,0 +1,21 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:24px;margin:6px 0;color:var(--destructive)}
+.givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-size:14px}
+</style></head><body><div class="wrap">
+<h2>Total distance: follow the path</h2>
+<div class="box"><svg viewBox="0 0 440 190" width="100%" style="max-width:440px;display:block;margin:4px auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<line x1="60" y1="150" x2="410" y2="150" stroke="var(--foreground)" stroke-width="2"/><line x1="100" y1="30" x2="100" y2="156" stroke="var(--border)"/><line x1="340" y1="30" x2="340" y2="156" stroke="var(--border)"/>
+<text x="100" y="174" font-size="15" text-anchor="middle" fill="var(--foreground)">s = 0</text><text x="340" y="174" font-size="15" text-anchor="middle" fill="var(--foreground)">s = 4 m</text>
+<g stroke-width="2.6"><line x1="100" y1="45" x2="340" y2="45" stroke="var(--info)" marker-end="url(#ar)"/><line x1="340" y1="82" x2="100" y2="82" stroke="var(--destructive)" marker-end="url(#ar)"/><line x1="100" y1="119" x2="340" y2="119" stroke="var(--info)" marker-end="url(#ar)"/></g>
+<g font-size="14" text-anchor="middle" fill="var(--foreground)"><text x="220" y="37">t = 0 to 1 s: 4 m right</text><text x="220" y="74">t = 1 to 3 s: 4 m left</text><text x="220" y="111">t = 3 to 4 s: 4 m right</text></g></svg>
+<table style="border-collapse:collapse;font-size:15px;margin:8px auto"><tr><td style="padding:4px 14px">t</td><td style="padding:4px 14px">0</td><td style="padding:4px 14px"><b>1</b></td><td style="padding:4px 14px"><b>3</b></td><td style="padding:4px 14px">4</td></tr><tr><td style="padding:4px 14px">s = t³ − 6t² + 9t</td><td style="padding:4px 14px">0</td><td style="padding:4px 14px">4</td><td style="padding:4px 14px">0</td><td style="padding:4px 14px">4</td></tr></table>
+<p><b>Distance</b> = |4 − 0| + |0 − 4| + |4 − 0| = <b>12 m</b></p>
+<p><b>Position</b> only compares start and end: 4 m.</p></div>
+<div class="box"><p><b>Method</b></p><p>1. Solve v = 0 to find the turning times.</p><p>2. Calculate s at the start, at each turning time, and at the end.</p><p>3. Add the size of each jump. Ignore the signs.</p></div>
+<div class="box you"><h2>Your turn (15 min, no hints)</h2><p>A particle starts at s = 0 and moves right at 24 m/s. Its acceleration is a = (6t − 18) m/s².</p><p>At t = 5 s, determine the velocity, the position and the total distance traveled.</p></div></div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px} h3{font-size:16px;margin:14px 0 4px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)}
+p,li{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:22px;margin:6px 0}
+.mut{color:var(--muted-foreground)}
+table{border-collapse:collapse;margin:6px auto;font-size:15px}td,th{border:1px solid var(--border);padding:5px 10px;text-align:center}
+.note{border-left:3px solid var(--warning);padding:4px 10px;margin:6px 0;font-size:14px}
+</style></head><body><div class="wrap">
+<h2>Ch 5.6 · Cylinder and sphere one-term — tiny example (one idea)</h2>
+<div class="box"><p><b>The one idea:</b> it is the <b>same recipe as the plane wall (5.5)</b>. Only three things change.</p>
+<table><tr><th></th><th>Plane wall (5.5)</th><th>Cylinder / sphere (5.6)</th></tr>
+<tr><td>length in Bi, Fo</td><td>L = half-thickness</td><td><b>r<sub>o</sub> = outer radius</b></td></tr>
+<tr><td>Table 5.1 column</td><td>plane wall</td><td><b>cylinder or sphere column</b></td></tr>
+<tr><td>center value</td><td colspan="2">θ<sub>o</sub>* = C<sub>1</sub> exp(−ζ<sub>1</sub>² Fo) — same form (Eq 5.52c / 5.53c, p.304)</td></tr></table>
+<svg viewBox="0 0 420 150" width="100%" style="max-width:420px;display:block;margin:8px auto">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs>
+<rect x="30" y="35" width="170" height="80" rx="6" fill="var(--secondary)" stroke="var(--foreground)"/>
+<ellipse cx="200" cy="75" rx="14" ry="40" fill="var(--muted)" stroke="var(--foreground)"/>
+<line x1="200" y1="75" x2="200" y2="35" stroke="var(--destructive)" stroke-width="2" marker-end="url(#ar)"/><text x="176" y="56" font-size="14" fill="var(--destructive)">r<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+<text x="70" y="135" font-size="13" fill="var(--foreground)">long cylinder</text>
+<circle cx="320" cy="75" r="42" fill="var(--secondary)" stroke="var(--foreground)"/>
+<line x1="320" y1="75" x2="362" y2="75" stroke="var(--destructive)" stroke-width="2" marker-end="url(#ar)"/><text x="335" y="68" font-size="14" fill="var(--destructive)">r<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+<circle cx="320" cy="75" r="4" fill="var(--warning)"/>
+<text x="300" y="135" font-size="13" fill="var(--foreground)">sphere</text>
+</svg>
+<p class="mut">Example: a long steel cylinder, r<sub>o</sub> = 0.05 m, k = 40 W/m·K, α = 1×10⁻⁵ m²/s, T<sub>i</sub> = 400 °C, quenched in fluid at T<sub>∞</sub> = 20 °C with h = 160 W/m²·K. Find the centerline temperature at t = 250 s.</p>
+<h3>Step 1 · Bi and Fo with r<sub>o</sub></h3>
+<math display="block" displaystyle="true"><mrow><mi>Bi</mi><mo>=</mo><mfrac><mrow><mi>h</mi><msub><mi>r</mi><mi>o</mi></msub></mrow><mi>k</mi></mfrac><mo>=</mo><mfrac><mrow><mn>160</mn><mo>(</mo><mn>0.05</mn><mo>)</mo></mrow><mn>40</mn></mfrac><mo>=</mo><mn>0.2</mn><mspace width="1.5em"/><mi>Fo</mi><mo>=</mo><mfrac><mrow><mi>α</mi><mi>t</mi></mrow><msubsup><mi>r</mi><mi>o</mi><mn>2</mn></msubsup></mfrac><mo>=</mo><mfrac><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mo>(</mo><mn>250</mn><mo>)</mo></mrow><msup><mn>0.05</mn><mn>2</mn></msup></mfrac><mo>=</mo><mn>1.0</mn></mrow></math>
+<p>Bi = 0.2 &gt; 0.1 → not lumped. Fo = 1.0 &gt; 0.2 → one-term is OK.</p>
+<h3>Step 2 · Table 5.1 (p.301), row Bi = 0.20, <b>cylinder</b> column</h3>
+<math display="block" displaystyle="true"><mrow><msub><mi>ζ</mi><mn>1</mn></msub><mo>=</mo><mn>0.6170</mn><mtext> rad</mtext><mspace width="1.5em"/><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mn>1.0483</mn></mrow></math>
+<h3>Step 3 · Center value (Eq 5.52c)</h3>
+<math display="block" displaystyle="true"><mrow><msubsup><mi>θ</mi><mi>o</mi><mo>*</mo></msubsup><mo>=</mo><mn>1.0483</mn><mspace width="0.2em"/><mi>exp</mi><mo>(</mo><mo>−</mo><msup><mn>0.6170</mn><mn>2</mn></msup><mo>·</mo><mn>1.0</mn><mo>)</mo><mo>=</mo><mn>0.7164</mn></mrow></math>
+<math display="block" displaystyle="true"><mrow><msub><mi>T</mi><mi>o</mi></msub><mo>=</mo><msub><mi>T</mi><mi>∞</mi></msub><mo>+</mo><msubsup><mi>θ</mi><mi>o</mi><mo>*</mo></msubsup><mo>(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><msub><mi>T</mi><mi>∞</mi></msub><mo>)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>0.7164</mn><mo>(</mo><mn>380</mn><mo>)</mo><mo>=</mo><mn mathcolor="var(--success)">292.2</mn><mtext mathcolor="var(--success)"> °C</mtext></mrow></math>
+<h3>Why this equation?</h3>
+<p>The physics is the same as the wall: the center cools as an exponential in Fo. Only the shape changes the numbers ζ<sub>1</sub> and C<sub>1</sub>. A sphere has the most surface per volume, so at the same Bi its ζ<sub>1</sub> is the largest, and it cools fastest.</p>
+<div class="note"><b>Margin note for your book (p.304):</b> "5.6 = 5.5 with r<sub>o</sub>. Same θ<sub>o</sub>* formula. Pick the cylinder/sphere column of Table 5.1."</div></div>
+<div class="box you"><h3>Your turn (no timer)</h3>
+<p>Same numbers (Bi = 0.2, Fo = 1.0, T<sub>i</sub> = 400 °C, T<sub>∞</sub> = 20 °C), but the body is a <b>sphere</b>. Find ζ<sub>1</sub>, C<sub>1</sub>, θ<sub>o</sub>* and the center temperature T<sub>o</sub>.</p></div>
+</div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>
