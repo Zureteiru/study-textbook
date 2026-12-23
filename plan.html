@@ -88,7 +88,7 @@
 <nav class="daynav"><a href="index.html">← Study textbook</a><span class="mid"><b>Visual plan</b></span><button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button></nav>
 <div class="wrap">
   <h1>Finals Plan — 29 Days</h1>
-  <p class="sub"><b style="color:var(--success)">Streak 9 · Days 1–8, 11 done · Days 9–10 partial · 0 missed</b><br>Goal ≥ 80 on each 3-question final · checkpoints D12, D18, D20, D21, D23, D26, D28 · Tight mode from Day 9: ≥3 unaided timed (≥4 from Day 18), daily Ch 12–14 warm-up, mini-mocks Day 12 + 18, no light days. Every day: reviews first → penalties (if any) → dynamics block → heat transfer block → tutor logs the day</p>
+  <p class="sub"><b style="color:var(--success)">Streak 10 · Days 1–8, 11–12 done · Days 9–10 partial · 0 missed</b><br>Goal ≥ 80 on each 3-question final · checkpoints D12, D18, D20, D21, D23, D26, D28 · Tight mode from Day 9: ≥3 unaided timed (≥4 from Day 18), daily Ch 12–14 warm-up, mini-mocks Day 12 + 18, no light days. Every day: reviews first → penalties (if any) → dynamics block → heat transfer block → tutor logs the day</p>
   <div class="exams">
     <div class="ex"><b>Dynamics final</b><div>Wed 6 Jan · 10:30 · 104/204/210/112</div></div>
     <div class="ex"><b>Heat Transfer final</b><div>Mon 11 Jan · 15:15 · 104/112</div></div>
@@ -144,7 +144,7 @@ const R=[
 [29,"Sun 01-10","—","Redo mock 2 losses · sleep early"],
 ["—","Mon 01-11","","HEAT TRANSFER FINAL 15:15","exam"]];
 const tb=document.querySelector('#t tbody');
-for(const [d,dt,dy,ht,c] of R){const tr=document.createElement('tr');if(c)tr.className=c;if(d===12)tr.classList.add('today');
+for(const [d,dt,dy,ht,c] of R){const tr=document.createElement('tr');if(c)tr.className=c;if(d===13)tr.classList.add('today');
 tr.innerHTML=`<td class="d">${c==='done'?'✓ ':''}${d}</td><td class="d">${dt}</td><td>${dy}</td><td class="ht">${ht}</td>`;tb.appendChild(tr);}
 document.querySelectorAll('tr.mock td:nth-child(4)').forEach(e=>{if(e.textContent.includes('MOCK'))e.style.cssText='color:var(--warning);font-weight:600'});
 (function(){
