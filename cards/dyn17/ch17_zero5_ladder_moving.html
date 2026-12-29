@@ -1,0 +1,31 @@
+<!doctype html><html><head><link rel="stylesheet" href="../../style.css"><meta charset="utf-8"><style>
+.wrap{font-family:var(--font-sans)} svg text{font-family:var(--font-sans)}
+h2{font-size:20px;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:10px}
+.you{border:1.5px dashed var(--destructive)}
+p{margin:4px 0;line-height:1.55;font-size:15px} math{font-size:24px;margin:6px 0;color:var(--destructive)}
+.givens{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.g{background:var(--secondary);border-radius:var(--radius);padding:6px 12px;font-size:14px}
+
+h3{font-size:16px;margin:14px 0 4px} .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center} .row>div{flex:1 1 260px}
+.eq{font-size:20px;margin:8px 0;line-height:1.5} .why{border-left:3px solid var(--info);padding-left:12px;margin-top:10px} i{font-family:inherit}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}.pg{color:var(--muted-foreground);font-size:13px}.sm{font-size:14px}</style></head><body><div class="wrap"><h2>Step 5: the ladder is already moving</h2>
+<div class="box"><p>The same ladder: 10 kg, 2 m, θ = 60°. But now it already turns at <b>ω = 1 rad/s</b> at this moment.</p>
+<p><b>Only a<sub>x</sub> and a<sub>y</sub> change.</b> Everything else stays the same.</p><svg viewBox="0 0 360 275" width="100%" style="max-width:360px;display:block;margin:0 auto"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9z" fill="context-stroke"/></marker></defs><line x1="75" y1="240" x2="231.50000000000003" y2="240" stroke="var(--foreground)" stroke-width="2" /><line x1="227.50000000000003" y1="240" x2="227.50000000000003" y2="23.804538186345695" stroke="var(--foreground)" stroke-width="2" /><line x1="120" y1="240" x2="227.50000000000003" y2="53.804538186345695" stroke="var(--foreground)" stroke-width="6" /><circle cx="173.75" cy="146.90226909317283" r="4" fill="var(--info)" stroke="var(--foreground)" stroke-width="2"/><path d="M216.3,133.1 A107.5,107.5 0 0 0 122.3,217.6" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="227.50000000000003" cy="240" r="5" fill="var(--foreground)" stroke="var(--foreground)" stroke-width="2"/><text x="237.50000000000003" y="258" font-size="14" text-anchor="start" fill="var(--foreground)">corner</text><line x1="173.75" y1="146.90226909317283" x2="123.52052658050256" y2="175.90226909317283" stroke="var(--info)" stroke-width="2.6" marker-end="url(#ar)"/><text x="117.52052658050256" y="169.90226909317283" font-size="14" text-anchor="end" fill="var(--info)">1·α</text><line x1="173.75" y1="146.90226909317283" x2="202.75" y2="197.13174251267026" stroke="var(--destructive)" stroke-width="2.6" marker-end="url(#ar)"/><text x="200.75" y="215.13174251267026" font-size="14" text-anchor="middle" fill="var(--destructive)">1·ω²</text><text x="165.75" y="136.90226909317283" font-size="14" text-anchor="end" fill="var(--foreground)">G</text></svg>
+<p>While the ladder slides, G moves on a <b>circle</b> around the corner. The radius is half of the ladder, 1 m. A circle has two accelerations:</p>
+<p>• <b style="color:var(--info)">a<sub>t</sub> = 1·α</b>, the way it falls: left and down. You already had this one.<br>• <b style="color:var(--destructive)">a<sub>n</sub> = 1·ω²</b>, toward the corner: <b>right</b> and down. This one is new.</p>
+<div class="eq">left: &nbsp; a<sub>x</sub> = ½L (sin θ · α <b>− cos θ · ω²</b>)</div>
+<div class="eq">down: &nbsp; a<sub>y</sub> = ½L (cos θ · α <b>+ sin θ · ω²</b>)</div>
+<div class="why"><p><b>Why minus in one and plus in the other?</b> The corner is to the <b>right</b> of G, and we count left as positive: minus. The corner is <b>below</b> G, and we count down as positive: plus.</p></div>
+<div class="why"><p><b>Two derivatives give the same result</b> (the lecturer's way). Differentiate x = cos θ two times: −cos θ·ω² − sin θ·(second derivative of θ). The angle gets smaller, so that second derivative is −α, and the last term becomes + sin θ·α.</p></div></div>
+<div class="box"><h3 style="margin-top:0">The same example with ω = 1</h3>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left"></th><th style="text-align:left">from rest</th><th style="text-align:left">with ω = 1</th></tr>
+<tr><td>a<sub>x</sub> (left)</td><td>0.866α</td><td>0.866α <b>− 0.5</b></td></tr>
+<tr><td>a<sub>y</sub> (down)</td><td>0.5α</td><td>0.5α <b>+ 0.866</b></td></tr>
+<tr><td>N<sub>B</sub> = m a<sub>x</sub></td><td>8.66α</td><td>8.66α <b>− 5</b></td></tr>
+<tr><td>N<sub>A</sub> = mg − m a<sub>y</sub></td><td>98.1 − 5α</td><td>98.1 − 5α <b>− 8.66</b></td></tr></table></div>
+<p>Turn, about G: the same equation as before.</p>
+<div class="eq">N<sub>A</sub>(0.5) − N<sub>B</sub>(0.866) = 3.33α</div>
+<div class="eq">(89.44 − 5α)(0.5) − (8.66α − 5)(0.866) = 3.33α</div>
+<div class="eq">49.05 = 13.33α &nbsp;→&nbsp; <b>α = 3.68 rad/s²</b></div>
+<p>α is the same as before, because the ω² parts cancel. But the forces are different: N<sub>A</sub> = 89.44 − 5(3.68) = <b>71.0 N</b> (it was 79.7), and N<sub>B</sub> = 8.66(3.68) − 5 = <b>26.9 N</b> (it was 31.9).</p></div></div><script>(function(){try{var s=localStorage.getItem('zure_theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(_){}function h(){parent.postMessage({tbCardHeight:document.documentElement.scrollHeight},'*')}addEventListener('load',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);h()})();</script></body></html>
