@@ -281,7 +281,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .daynav { padding: 18px 18px 14px; }
   .daynav .mid { display: none; }
   .tb main { padding: 20px 18px 72px; font-size: 16px; }
-  .tb table { display: block; overflow-x: auto; }
+  table { display: block; overflow-x: auto; }
   /* A long formula scrolls in its own line. The card stays still. */
   math[display="block"] { font-size: 18px; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 4px; }
+  .panels { flex-direction: column; }
+  .panel math, .chain math, .box > math { font-size: 18px; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 4px; }
 }
